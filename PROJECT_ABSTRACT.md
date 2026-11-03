@@ -61,7 +61,13 @@ ResumeAI introduces a **decentralized, privacy-first, serverless web application
 
 ---
 
-### 6. Significance & Future Scope
+### 6. Institutional Adoption & Real-World Impact
+* **Campus Placement Deployment:** Officially adopted and utilized by **VSB College of Engineering Technical Campus** for evaluating, auditing, and ranking final-year students' resumes during campus placement preparation.
+* **Classroom & Departmental Batch Processing:** Enables placement coordinators and faculty to audit cohorts of 60+ engineering resumes simultaneously, identifying structural defects and tailoring candidate skill profiles to recruiter criteria.
+
+---
+
+### 7. Significance & Future Scope
 ResumeAI democratizes executive-tier career coaching by putting an intelligent, real-time feedback loop directly into job seekers' browsers.
 * **Future Enhancements:**
   * Direct side-by-side Job Description (JD) comparison with match percentage calculations.
