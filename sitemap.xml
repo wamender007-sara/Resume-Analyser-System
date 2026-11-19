@@ -85,16 +85,4 @@
     <priority>0.4</priority>
   </url>
 
-  <url>
-    <loc>https://www.resumereviewer.in/best-matching.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.resumereviewer.in/opportunities.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
 </urlset>

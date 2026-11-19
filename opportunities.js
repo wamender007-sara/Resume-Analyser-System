@@ -2,7 +2,7 @@
  * opportunities.js
  * Live Jobs & Internships Match Hub
  * Powers dynamic job recommendations, guaranteed official company logos,
- * 1-click deep search portals, and automated daily/weekly live feeds.
+ * 1-click deep search portals, and curated job listing dataset.
  */
 
 // ─── Real Official Company Brand Logos (Stored Locally in assets/companies/) ───
@@ -630,31 +630,25 @@ document.addEventListener('DOMContentLoaded', () => {
 function updateSyncDateLabel() {
   const label = document.getElementById('syncDateLabel');
   if (!label) return;
-  const now = new Date();
-  const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
-  label.textContent = `Today, ${now.toLocaleDateString('en-US', options)}`;
+  label.textContent = 'Nov 2026';
 }
 
 function getPostingBadge(daysAgo = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() - daysAgo);
-  const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
   if (daysAgo === 0) {
     return {
-      label: `Updated Today (${dateStr})`,
+      label: 'Recently added',
       tagClass: 'badge-today',
       isRecent: true
     };
   } else if (daysAgo === 1) {
     return {
-      label: `Posted Yesterday (${dateStr})`,
+      label: 'Added this week',
       tagClass: 'badge-yesterday',
       isRecent: true
     };
   } else if (daysAgo <= 7) {
     return {
-      label: `Posted ${daysAgo}d ago (${dateStr})`,
+      label: `Added ${daysAgo}d ago`,
       tagClass: 'badge-week',
       isRecent: true
     };
@@ -687,7 +681,7 @@ function initRefreshButton() {
   btn.addEventListener('click', () => {
     btn.classList.add('spinning');
     btn.disabled = true;
-    showToast('Checking active hiring drives & refreshing timestamps...', 'info');
+    showToast('Re-sorting curated openings list...', 'info');
 
     // Dynamically advance timestamps to make sure user sees fresh active drives
     setTimeout(() => {
@@ -700,7 +694,7 @@ function initRefreshButton() {
       btn.classList.remove('spinning');
       btn.disabled = false;
       updateSyncDateLabel();
-      showToast('✅ All verified campus openings & recruitment drives synced for today!', 'success');
+      showToast('✅ Curated list refreshed. Apply links open live portals directly.', 'success');
     }, 600);
   });
 }
@@ -754,7 +748,7 @@ function renderResumeMatchBar() {
             <span class="match-role-tag">Primary Role: <strong>${escHtml(activeTargetRole)}</strong></span>
           </div>
           <div class="match-sub-text">
-            We verified <strong>${flatSkills.length} technical skills</strong> in your profile. Below jobs and 1-click apply portals are tailored directly to your qualifications.
+            We matched <strong>${flatSkills.length} technical skills</strong> in your profile. Below jobs and 1-click apply portals are tailored directly to your qualifications.
           </div>
           <div class="match-skills-row">
             ${skillsSnippet}
@@ -810,16 +804,16 @@ function initPortalDeepLinks() {
   const portals = [
     {
       name: 'LinkedIn Jobs',
-      sub: 'Filter: Entry Level & Internships (Past Week Live)',
+      sub: 'Filter: Entry Level & Internships (past week)',
       iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#0a66c2"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`,
       url: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(queryAll)}&location=${encodeURIComponent(locationParam)}&f_E=1%2C2&f_TPR=r604800&sortBy=DD`,
       actionText: 'Search Live on LinkedIn →',
-      badge: 'Updated Weekly',
+      badge: 'Live search',
       color: '#0a66c2'
     },
     {
       name: 'Internshala',
-      sub: 'Verified Student & College Internships (Live)',
+      sub: 'Curated student & college internships',
       iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#1295c9"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l-8-4v6l8 4 8-4V7l-8 4zm0 8l-6-3v2l6 3 6-3v-2l-6 3z"/></svg>`,
       url: `https://internshala.com/internships/keywords-${encodeURIComponent(queryRole.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}/`,
       actionText: 'Open Internshala Live →',
@@ -1065,7 +1059,7 @@ function renderOpportunitiesList() {
     else if (currentFilter === 'remote') filterLabel.textContent = 'Remote / WFH Openings';
     else if (currentFilter === 'product') filterLabel.textContent = 'Product Companies & Startups';
     else if (currentFilter === 'mnc') filterLabel.textContent = 'Mass Recruitment Drives';
-    else filterLabel.textContent = 'All Verified Openings';
+    else filterLabel.textContent = 'All Curated Openings';
   }
 
   // Handle empty state
@@ -1098,8 +1092,8 @@ function renderOpportunitiesList() {
 
     const skillsSectionHtml = hasMatch ? `
       <div class="skills-label-line">
-        <span>Verified Skills Match:</span>
-        <span class="skills-ratio">${job.matchedSkills ? job.matchedSkills.length : 0} of ${job.requiredSkills.length} Verified</span>
+        <span>Skills Match:</span>
+        <span class="skills-ratio">${job.matchedSkills ? job.matchedSkills.length : 0} of ${job.requiredSkills.length} matched</span>
       </div>
       <div class="job-skills-chips">
         ${(job.matchedSkills || []).map(s => `<span class="job-skill-chip match">✓ ${escHtml(s)}</span>`).join('')}
@@ -1148,7 +1142,7 @@ function renderOpportunitiesList() {
             </div>
             <div>
               <div class="job-company">
-                ${escHtml(job.company)} <span class="verified-icon" title="Verified Campus Recruiter">✓</span>
+                ${escHtml(job.company)} <span class="verified-icon" title="Curated campus recruiter listing">✓</span>
               </div>
               <h4 class="job-title">${escHtml(job.title)}</h4>
             </div>
