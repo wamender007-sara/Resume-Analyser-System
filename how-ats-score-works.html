@@ -17,8 +17,56 @@
     <p style="color:#64748b;font-size:0.92rem;margin-bottom:28px;">By Saravan Prasanna K U &middot; Technical Architecture &amp; Scoring Guide</p>
 
     <p style="font-size:1.05rem;color:#334155;margin-bottom:24px;">
-      Most online resume checkers send your CV to an opaque remote model that returns a slightly different number every time you click analyze. ResumeReviewer takes a different approach: its scoring engine in <code>analysis-engine.js</code> is completely deterministic and runs inside your browser. Given the same resume text, target role, and job description, it produces the exact same score every time, along with line-level diagnostics showing why points were gained or lost.
+      Some online resume checkers use remote AI models, which can return different scores for the same resume. ResumeReviewer takes a different approach: its scoring engine in <code>analysis-engine.js</code> is deterministic and runs inside your browser. Given the same resume text, target role, and job description, it produces the exact same score every time, along with line-level diagnostics showing why points were gained or lost.
     </p>
+
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:24px;">In Plain English: The 6 Dimensions &amp; How Freshers Improve Each</h2>
+    <p>
+      Your overall score is a weighted mix of six checks. Here is what each part weighs and the single clearest step a fresher can take to raise it:
+    </p>
+    <div style="overflow-x:auto;margin:16px 0 28px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.94rem;border:1px solid #cbd5e1;">
+        <thead>
+          <tr style="background:#f1f5f9;color:#0f172a;text-align:left;">
+            <th style="padding:10px 12px;border:1px solid #cbd5e1;">Dimension</th>
+            <th style="padding:10px 12px;border:1px solid #cbd5e1;width:80px;">Weight</th>
+            <th style="padding:10px 12px;border:1px solid #cbd5e1;">What a Fresher Can Do to Improve It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>Keyword &amp; Skill Match</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">30%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">Include skills and domain words from the pasted job description (or your target role) inside your Skills section and project descriptions.</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>Experience Relevance</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">30%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">List internships if you have them, or write thorough Projects with 3+ bullets, deployment keywords (like <code>GitHub</code>, <code>API</code>, <code>database</code>), and 3+ metrics so projects count toward experience.</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>Quantifiable Impact</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">15%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">Add measurable numbers with units&mdash;such as <code>%</code>, <code>users</code>, <code>requests</code>, <code>ms</code>, <code>hours</code>, or <code>minutes</code>&mdash;across at least 4 resume bullet points.</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>Education &amp; Certifications</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">10%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">State your degree, branch, and CGPA or percentage clearly (7.0+/70%+ or 8.0+/80%+ lifts the score), and list recognized certifications like AWS, Coursera, Udemy, Google, Microsoft, NPTEL, or HackerRank.</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>ATS Compatibility</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">10%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">Include an email and 7&ndash;15 digit phone number, use standard headings (<code>Education</code>, <code>Skills</code>, <code>Projects</code>), avoid pipe-separated columns (<code>  |  </code>), write at least 250 words, and list 8+ verified skills.</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;"><strong>Language Quality</strong></td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">5%</td>
+            <td style="padding:10px 12px;border:1px solid #cbd5e1;">Replace weak openers (like <code>responsible for</code> or <code>worked on</code>) with strong past-tense action verbs, keep bullets at 30 words or under, and use consistent verb tenses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">1. Step One: Document Parsing and Non-Resume Validation</h2>
     <p>
@@ -38,7 +86,7 @@
     </p>
     <ol style="padding-left:22px;margin-top:8px;">
       <li><strong>Keyword &amp; Skill Match (30% weight):</strong> Calculated by <code>auditKeywordMatch</code>. When you paste a job description longer than 25 characters, it checks for explicit requirement headers (such as <code>Required Skills:</code> or <code>Technical Competencies:</code>). If present, it scores directly against those extracted items using alias expansion (<code>SKILL_KEYWORD_ALIASES</code>, mapping terms like <code>rest api</code> to <code>fastapi</code> or <code>flask</code>, and <code>sql</code> to <code>mysql</code> or <code>postgresql</code>). For unstructured job descriptions, it blends 75% matched known tech skills and compound phrases with 25% of the top 12 non-stopword domain terms. If no job description is provided, it benchmarks against the matching profile in <code>ROLE_PROFILES</code>.</li>
-      <li><strong>Experience Relevance (30% weight):</strong> Calculated by <code>auditExperienceRelevance</code> and <code>detectSeniority</code>, which classifies the resume as <code>junior</code>, <code>mid</code>, or <code>senior</code>/<code>lead</code>. For junior/fresher resumes lacking formal work history, strong academic or personal projects (scoring 65 or higher in project depth) count directly toward applied experience (92%&ndash;95% of the project score), boosted by up to 10 points when three or more numerical metrics are present. Chronological date ranges are also scanned by <code>detectEmploymentGaps</code> to flag gaps exceeding six months neutrally.</li>
+      <li><strong>Experience Relevance (30% weight):</strong> Calculated by <code>auditExperienceRelevance</code> and <code>detectSeniority</code>, which classifies the resume as <code>junior</code>, <code>mid</code>, or <code>senior</code>/<code>lead</code>. For resumes without formal work history (<code>expScore &lt; 75</code>), a Projects section scoring 65 or higher contributes 92% of its project score toward base experience, and for <code>junior</code> resumes with project depth &ge; 75, <code>auditExperienceRelevance</code> credits 95% of the project score&mdash;plus a +10 boost when three or more numerical metrics appear. Chronological date ranges are also scanned by <code>detectEmploymentGaps</code> to flag gaps exceeding six months neutrally.</li>
       <li><strong>Quantifiable Impact (15% weight):</strong> Calculated by <code>auditQuantifiableImpact</code>. Every bullet line is tested against a metric pattern matching percentages (<code>%</code>), currency amounts, multipliers (<code>x</code>, <code>times</code>), scale units (<code>users</code>, <code>clients</code>, <code>k</code>, <code>m</code>), and latency or throughput terms (<code>ms</code>, <code>rps</code>, <code>qps</code>, <code>accuracy</code>). Resumes with 4 or more quantified bullets score 95; 2&ndash;3 score 85; 1 scores 75; and 0 drops to 55.</li>
       <li><strong>Education &amp; Certifications (10% weight):</strong> Calculated by <code>auditEducationAndCerts</code>. Recognizing an education section starts at 88, adding +6 for engineering/CS/IT/ECE degree keywords, scaling up to 90 for CGPA &ge; 7.0 (or 70%) and 96 for CGPA &ge; 8.0 (or 80%), plus +5 when recognized certifications (AWS, Coursera, Udemy, Google, Microsoft, NPTEL, HackerRank, LeetCode) appear.</li>
       <li><strong>ATS Compatibility (10% weight):</strong> Starts at 95 and deducts 15 points for each failed check across four pillars: Header &amp; Contact Info (both valid email and 7&ndash;15 digit phone found), Standard Section Headings (Education, Skills, and Projects recognized), Document Flow &amp; Layout (no pipe-separated table columns <code>  |  </code> and at least 250 total words), and Keyword Saturation (at least 8 distinct verified skills from <code>TECH_TAXONOMY</code>).</li>
@@ -62,11 +110,11 @@
       <strong>After:</strong><br>
       <em>Projects</em><br>
       <strong>Campus Event API</strong> | Node.js, Express, PostgreSQL, Docker, Git<br>
-      &bull; Engineered 12 REST API endpoints in Node.js and PostgreSQL, reducing query latency by 38% for 600+ active student users.<br>
+      &bull; Engineered 12 REST API endpoints in Node.js and PostgreSQL, reducing query latency by 38% for 600 users.<br>
       &bull; Automated unit tests with Jest and containerised the service with Docker, cutting setup time from 45 minutes to 4 minutes.
     </blockquote>
     <p>
-      <strong>Which code checks this affects:</strong> Changing &ldquo;My Stuff&rdquo; to <code>Projects</code> fixes the strict heading regex so both <code>validateResumeDocument</code> and the ATS Standard Section Headings pillar recognize the section. Replacing &ldquo;Responsible for&rdquo; and &ldquo;Helped in&rdquo; removes two &minus;6 penalties in <code>auditLanguageQuality</code>. Adding <code>38%</code>, <code>600+ active student users</code>, and <code>45 minutes</code> moves those bullets from <code>weak_bullets</code> to <code>strong_bullets</code> in <code>auditQuantifiableImpact</code>. Naming concrete technologies (<code>Node.js</code>, <code>Express</code>, <code>PostgreSQL</code>, <code>Docker</code>, <code>Git</code>, <code>Jest</code>, <code>REST API</code>) moves the resume closer to the 8-skill ATS Keyword Saturation threshold.
+      <strong>Which code checks this affects:</strong> Changing &ldquo;My Stuff&rdquo; to <code>Projects</code> fixes the strict heading regex so both <code>validateResumeDocument</code> and the ATS Standard Section Headings pillar recognize the section. Replacing &ldquo;Responsible for&rdquo; and &ldquo;Helped in&rdquo; removes two &minus;6 penalties in <code>auditLanguageQuality</code>. Adding <code>38%</code>, <code>600 users</code>, and <code>45 minutes</code> moves those bullets from <code>weak_bullets</code> to <code>strong_bullets</code> in <code>auditQuantifiableImpact</code>. Naming concrete technologies (<code>Node.js</code>, <code>Express</code>, <code>PostgreSQL</code>, <code>Docker</code>, <code>Git</code>, <code>Jest</code>, <code>REST API</code>) moves the resume closer to the 8-skill ATS Keyword Saturation threshold.
     </p>
 
     <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">4. ATS-Readable Output: Custom PDF-1.4 Vector Export</h2>
