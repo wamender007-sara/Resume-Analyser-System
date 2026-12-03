@@ -4,33 +4,50 @@
   <meta charset="UTF-8">
   <link rel="canonical" href="https://www.resumereviewer.in/about.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About ResumeReviewer and its creator Saravan Prasanna K U, a B.Tech student and web developer from Coimbatore building a deterministic, browser-based ATS resume analyser." />
   <title>About - ResumeReviewer</title>
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290314052095151" crossorigin="anonymous"></script>
 </head>
 <body>
   <div style="max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; color: #222;">
-    <h1 style="color: #0f172a; margin-bottom: 20px;">About ResumeReviewer</h1>
+    <h1 style="color: #0f172a; margin-bottom: 12px;">About ResumeReviewer</h1>
+    <p style="color: #64748b; font-size: 0.92rem; margin-bottom: 24px;">Created and maintained by Saravan Prasanna K U &middot; Coimbatore, Tamil Nadu, India</p>
 
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">Who I Am</h2>
     <p>
-      ResumeReviewer is a free, privacy-focused career advancement platform engineered to empower job seekers—especially freshers, university graduates, and early-career candidates across India—to optimize their resumes for modern Applicant Tracking Systems (ATS). In today’s hyper-competitive hiring landscape, over 75% of job applications are automatically screened and filtered by automated parsing software before reaching a human recruiter. ResumeReviewer levels the playing field by providing instant, transparent, and actionable diagnostic feedback.
+      Hi, I am Saravan Prasanna K U, a B.Tech student and web developer based in Coimbatore, Tamil Nadu, India. I created and maintain ResumeReviewer as an independent, practical tool for students and entry-level job seekers preparing for campus placements and off-campus applications.
     </p>
 
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">Why I Built ResumeReviewer</h2>
     <p>
-      Our intelligent platform performs comprehensive automated evaluations against real-world ATS benchmarks. It delivers precise keyword match scoring against custom job descriptions, identifies critical formatting and structural deficiencies, detects missing technical proficiencies, and validates section hierarchies. By benchmarking your profile against target industry roles, ResumeReviewer highlights exactly what technical skills and certifications you need to acquire to stand out.
+      I built ResumeReviewer so freshers can check and fix ATS rejections without handing their personal resumes to a random website, and without getting inconsistent AI guesses. Many online resume checkers either store uploaded documents on remote servers or pass text straight to an unpredictable language model that gives a different score every time. Instead of a generic chatbot answer, ResumeReviewer uses a fixed scoring system, so the same resume always gets the same score, and it clearly explains what to fix. I keep improving the tool over time as I learn what students actually struggle with during placement preparation.
     </p>
 
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">How It Works</h2>
     <p>
-      Privacy and transparency are core principles of ResumeReviewer. Unlike online resume services that upload your CV to external servers, ResumeReviewer runs resume parsing, scoring, editing, score potential, PDF export, and staff batch auditing entirely inside your web browser—no resume text, target role, or job description is sent to any server. The AI Career Coach chat also runs locally by default. Only if you choose to save your own Gemini API key in your browser&rsquo;s <code>localStorage</code> are chat messages and up to the first 8,000 characters of your resume text sent directly from your browser to Google&rsquo;s Gemini API (the site owner never receives this data, and your job description and target role are never sent). The site also loads third-party resources (Google Fonts, CDN scripts, and Google AdSense, which may use cookies for advertising).
+      When you upload a resume file or paste your resume text, ResumeReviewer validates that the document is an actual resume, extracts its sections and skills, and compares it against structured scoring rules across keywords, experience relevance, measurable metrics, education, ATS formatting, and phrasing quality. You can optionally enter a target role and paste a job description to see which required keywords match and which ones are missing. You can also open the built-in Resume Editor to refine bullet points grounded in your existing content and export a clean PDF report or updated resume. For placement staff, a separate batch mode allows evaluating multiple student files together inside the browser.
     </p>
 
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">Privacy Design</h2>
     <p>
-      Built with passion to support Indian engineering graduates and young professionals navigating campus placements and competitive job markets, ResumeReviewer equips you with the insights necessary to bypass automated screening filters and secure dream interview opportunities.
+      ResumeReviewer is built around local browser execution. Document parsing, scoring, resume editing, score potential calculations, and PDF export all run directly inside your browser—your resume text, target role, and job description are never sent to any server controlled by me. The built-in AI Career Coach chat also works locally by default. Only if you choose to save your own personal Gemini API key in your browser&rsquo;s <code>localStorage</code> are chat messages and up to the first 8,000 characters of your resume text sent directly from your browser to Google&rsquo;s Gemini API to generate replies.
+    </p>
+
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">What ResumeReviewer Can and Cannot Do</h2>
+    <p>
+      ResumeReviewer can help you catch structural problems, missing standard sections, weak passive phrasing, missing numbers, and keyword gaps before you submit an application. However, it cannot guarantee an interview call, replace recruiter judgment, or verify skills you have not genuinely learned. Use the score as a diagnostic checklist, and only add keywords and metrics that you can honestly defend in a technical interview.
+    </p>
+
+    <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 24px;">Contact Me</h2>
+    <p>
+      If you notice a parsing bug, have a suggestion for a feature students need, or want to share feedback, email me directly at <a href="mailto:saravanprasanna.10@gmail.com" style="color: #2563eb; text-decoration: none;">saravanprasanna.10@gmail.com</a>.
     </p>
 
     <div style="margin-top: 35px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem;">
       <a href="index.html" style="color: #2563eb; text-decoration: none; font-weight: 600;">&larr; Back to ResumeReviewer</a>
       <a href="blog.html" style="color: #475569; text-decoration: none;">Blog</a>
+      <a href="how-ats-score-works.html" style="color: #475569; text-decoration: none;">How ATS Score Works</a>
       <a href="resume-format-guide.html" style="color: #475569; text-decoration: none;">Resume Format Guide</a>
       <a href="resume-tips.html" style="color: #475569; text-decoration: none;">10 ATS Resume Tips</a>
       <a href="faq.html" style="color: #475569; text-decoration: none;">FAQ</a>

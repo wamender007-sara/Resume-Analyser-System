@@ -727,23 +727,24 @@
   <!-- PDF Report Container: hidden during normal use, visible only during window.print() -->
   <div id="pdfReportContainer" aria-hidden="true"></div>
 
-  <!-- SEO: Crawlable description for search engines (visually hidden, semantically visible) -->
+  <!-- SEO: Crawlable description for search engines (visually visible below tool) -->
   <section aria-label="About ResumeReviewer" style="max-width:860px;margin:0 auto;padding:32px 20px 40px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#374151;font-size:0.97rem;line-height:1.75;border-top:1px solid #e5e7eb;">
-    <h2 style="font-size:1.15rem;color:#0f172a;margin-bottom:12px;">Free ATS Resume Checker &amp; Career Coach for Indian Job Seekers</h2>
+    <h2 style="font-size:1.15rem;color:#0f172a;margin-bottom:12px;">How ResumeReviewer Works: Deterministic ATS Resume Checker</h2>
     <p>
-      ResumeReviewer is a free, privacy-focused ATS resume analyser built specifically for Indian graduates, freshers, and early-career professionals preparing for campus placements, off-campus drives, and competitive job applications. Resume parsing, scoring, editing, score potential, and PDF export run entirely in your browser—no resume text, target role, or job description is sent to any server (only if you optionally save your own Gemini API key in browser storage are chat messages and up to 8,000 characters of resume text sent directly to Google&rsquo;s Gemini API).
+      ResumeReviewer is a browser-based ATS resume analyser built for B.Tech students, freshers, and early-career job seekers preparing for campus placements and off-campus hiring, as well as college placement coordinators auditing student batches. Before scoring, the tool checks whether your uploaded document is an authentic resume—requiring at least 40 words and two recognized section headers while rejecting course certificates, marksheets, lab manuals, and receipts.
     </p>
     <p>
-      Upload your resume (PDF, DOCX, or TXT) and receive an instant ATS compatibility score across six dimensions: section completeness, keyword match against your target role or job description, action verb strength, quantified impact metrics, formatting parsability, and certifications. The tailored mode lets you paste any job description and get a precise keyword gap report showing exactly which skills are missing from your resume.
+      Once validated, the scoring engine evaluates your resume across six weighted criteria: Keyword &amp; Skill Match (30%), Experience Relevance (30%, crediting substantial academic projects for freshers), Quantifiable Impact (15% based on measurable numbers in bullets), Education &amp; Certifications (10%), ATS Compatibility (10% across contact info, standard headers, single-column flow, and skill density), and Language Quality (5% checking for weak passive verbs, long bullets over 30 words, and mixed tenses). It also flags chronological gaps longer than six months and recommends aligned engineering roles.
     </p>
     <p>
-      ResumeReviewer also includes a Best Matching portal to find job roles that match your current profile, a Live Opportunities board with 1-click LinkedIn and Internshala deep-apply links, and a Placement Staff portal for batch evaluation of up to 60 student resumes simultaneously. Explore our <a href="blog.html" style="color:#2563eb;">career guides and resume articles</a> for ATS tips, fresher resume templates, keyword strategies, and more.
+      <strong>How to use it step by step:</strong> First, upload a PDF, Word (<code>.doc</code>/<code>.docx</code>), or plain text resume, or paste your text directly. Second, optionally select your seniority level, type a target role, and paste a job description for tailored keyword comparison. Third, click <strong>Analyse Resume</strong> to review your composite score, dimension breakdown, missing keywords, and Score Improvement Potential. Fourth, refine bullets in the built-in Resume Editor and export an ATS-readable PDF, or ask the AI Career Coach—which runs locally by default, or uses Google&rsquo;s Gemini API if you choose to add your own key. Explore our <a href="blog.html" style="color:#2563eb;">career guides and technical articles</a> or learn <a href="about.html" style="color:#2563eb;">about the creator</a>.
     </p>
     <nav style="display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:0.92rem;">
       <a href="blog.html" style="color:#2563eb;text-decoration:none;">Blog &amp; Guides</a>
       <a href="resume-for-freshers.html" style="color:#475569;text-decoration:none;">Resume for Freshers</a>
       <a href="ats-keywords-guide.html" style="color:#475569;text-decoration:none;">ATS Keywords Guide</a>
       <a href="how-ats-score-works.html" style="color:#475569;text-decoration:none;">How ATS Score Works</a>
+      <a href="resume-mistakes-india.html" style="color:#475569;text-decoration:none;">Resume Mistakes India</a>
       <a href="resume-tips.html" style="color:#475569;text-decoration:none;">10 ATS Tips</a>
       <a href="resume-format-guide.html" style="color:#475569;text-decoration:none;">Format Guide</a>
       <a href="faq.html" style="color:#475569;text-decoration:none;">FAQ</a>

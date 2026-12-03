@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <link rel="canonical" href="https://www.resumereviewer.in/how-ats-score-works.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn exactly how ResumeReviewer calculates your ATS score — section completeness, keyword match, action verbs, metrics, and formatting. Understand what each dimension means." />
+  <meta name="description" content="A technical breakdown of how ResumeReviewer calculates your ATS score in the browser—covering PDF/Word parsing, non-resume validation, all six weighted dimensions, and PDF-1.4 export." />
   <title>How ResumeReviewer's ATS Score Is Calculated | ResumeReviewer</title>
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290314052095151" crossorigin="anonymous"></script>
@@ -12,89 +12,83 @@
 <body>
   <div style="max-width:800px;margin:40px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.7;color:#222;">
 
-    <p style="margin-bottom:8px;"><a href="blog.html" style="color:#2563eb;text-decoration:none;font-size:0.9rem;">← Blog</a></p>
-    <h1 style="color:#0f172a;margin-bottom:12px;font-size:2rem;line-height:1.3;">How ResumeReviewer's ATS Score Is Calculated</h1>
-    <p style="color:#64748b;font-size:0.92rem;margin-bottom:28px;">By ResumeReviewer Career Guidance Team</p>
+    <p style="margin-bottom:8px;"><a href="blog.html" style="color:#2563eb;text-decoration:none;font-size:0.9rem;">&larr; Blog</a></p>
+    <h1 style="color:#0f172a;margin-bottom:12px;font-size:2rem;line-height:1.3;">How ResumeReviewer&rsquo;s ATS Score Is Calculated</h1>
+    <p style="color:#64748b;font-size:0.92rem;margin-bottom:28px;">By Saravan Prasanna K U &middot; Technical Architecture &amp; Scoring Guide</p>
 
     <p style="font-size:1.05rem;color:#334155;margin-bottom:24px;">
-      When you upload your resume to ResumeReviewer, you receive an overall ATS compatibility score out of 100. Many users ask: what exactly goes into that number? Unlike some resume tools that give a vague percentage with no explanation, ResumeReviewer calculates your score across six distinct dimensions, each measuring a specific aspect that real Applicant Tracking Systems and human recruiters evaluate. This article explains every dimension in detail so you know precisely how to improve your score.
+      Most online resume checkers send your CV to an opaque remote model that returns a slightly different number every time you click analyze. ResumeReviewer takes a different approach: its scoring engine in <code>analysis-engine.js</code> is completely deterministic and runs inside your browser. Given the same resume text, target role, and job description, it produces the exact same score every time, along with line-level diagnostics showing why points were gained or lost.
     </p>
 
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">1. Section Completeness (25 points)</h2>
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">1. Step One: Document Parsing and Non-Resume Validation</h2>
     <p>
-      The first and most fundamental dimension checks whether your resume contains the standard sections that ATS parsers expect to find. The five essential sections are: <strong>Contact Information</strong>, <strong>Professional Summary or Objective</strong>, <strong>Work Experience or Projects</strong>, <strong>Education</strong>, and <strong>Skills</strong>. Each section that is clearly present and labelled contributes to your completeness score.
+      Before a single point is calculated, the document extraction layer in <code>pdf-parser.js</code> converts your upload into clean text lines inside browser memory:
     </p>
+    <ul style="padding-left:22px;margin-top:8px;">
+      <li><strong>Y-coordinate-aware PDF parser:</strong> Instead of flattening a PDF into an unbroken string, <code>extractTextFromPDF</code> inspects the vertical position (<code>transform[5]</code>) of every text item returned by PDF.js. Whenever the vertical shift exceeds 3 units (or an end-of-line flag is set), it inserts a line break so section headers stay separate from body lines. It also reads <code>page.getAnnotations()</code> to extract clickable LinkedIn, GitHub, or portfolio URLs embedded behind icons or hyperlinked labels.</li>
+      <li><strong>4-tier Word parser:</strong> For <code>.docx</code> and <code>.doc</code> files, <code>extractTextFromWord</code> cascades through four fallbacks: (1) Mammoth.js extraction, (2) JSZip extraction of <code>word/document.xml</code>, (3) a zero-dependency local ZIP header scanner using the browser&rsquo;s native <code>DecompressionStream('deflate-raw')</code> API and XML paragraph parsing, and (4) a UTF-16LE and ASCII byte scanner for legacy Word 97&ndash;2003 (<code>.doc</code>) files.</li>
+    </ul>
     <p>
-      <strong>Why it matters:</strong> Many ATS platforms use section headers to route parsed data into structured fields. If your Education section is missing a clear header (or you named it "Academic Background" in a way the parser doesn't recognise), that data may not populate correctly in the recruiter's candidate profile, making you appear incomplete even if the information is there.
-    </p>
-    <p>
-      <strong>How to maximise this score:</strong> Use standard section headings: "Work Experience", "Education", "Skills", "Projects", "Certifications". Avoid creative labels like "My Journey", "What I Know", or "Where I Studied."
-    </p>
-
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">2. Keyword Match Score (30 points)</h2>
-    <p>
-      This is the most heavily weighted dimension. When you run a <strong>tailored analysis</strong> by pasting a job description into ResumeReviewer, the engine extracts the significant technical and domain keywords from the JD and checks each one against your resume text. Your keyword match score is the ratio of matched keywords to total required keywords, scaled to 30 points.
-    </p>
-    <p>
-      <strong>In standard (non-tailored) mode</strong>, the tool benchmarks your resume against the target role you select from the dropdown, using a curated keyword database for that role family (e.g., Software Engineer, Data Analyst, Marketing Executive). The tailored mode using your specific JD is always more accurate.
-    </p>
-    <p>
-      <strong>Example:</strong> If the job description requires 20 distinct technical keywords and your resume contains 16 of them, your raw keyword match is 80%, translating to approximately 24/30 in this dimension.
-    </p>
-    <p>Learn the full strategy in our <a href="ats-keywords-guide.html" style="color:#2563eb;">ATS keywords guide</a>.</p>
-
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">3. Action Verb Strength (15 points)</h2>
-    <p>
-      Bullet points describing your experience should start with strong, specific action verbs. ResumeReviewer scans your experience and project bullet points for the presence and diversity of high-impact action verbs — words like <em>architected, optimised, engineered, led, reduced, increased, deployed, automated, mentored, negotiated</em> — versus weak or passive constructions like <em>responsible for, involved in, helped with, worked on</em>.
-    </p>
-    <p>
-      <strong>Scoring logic:</strong> Each bullet point in your experience section is analysed. Bullets starting with strong action verbs from a curated high-impact list score positively. Bullets using weak verbs, passive voice, or beginning with "I" score lower. The dimension rewards variety — using the same verb repeatedly (e.g., "developed" 12 times) scores lower than using a diverse set of precise verbs.
-    </p>
-    <p>
-      <strong>Examples of weak → strong swaps:</strong><br>
-      ❌ "Was responsible for maintaining the database" → ✅ "Administered PostgreSQL database serving 500K+ customer records"<br>
-      ❌ "Helped in building the REST API" → ✅ "Engineered 14 RESTful API endpoints consuming real-time IoT sensor data"
+      Next, <code>validateResumeDocument</code> screens out invalid uploads before scoring. A document must contain at least 40 words and at least two recognized section headers (such as Experience, Education, Skills, Projects, or Summary). It specifically detects and rejects course completion certificates, laboratory manuals or question banks, academic marksheets or admit cards, invoices, and documents exceeding 1,800 words without contact details or three resume sections.
     </p>
 
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">4. Quantified Impact and Metrics (15 points)</h2>
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">2. The Six Weighted Scoring Dimensions</h2>
     <p>
-      One of the most reliable signals of a high-quality resume is the presence of measurable outcomes. ResumeReviewer scans your experience and project bullets for numerical data — percentages, absolute numbers, time durations, monetary values, and scale indicators (users, requests, records, teams).
+      In Pass 11 of <code>analyseResumeLocally</code>, the engine computes six independent sub-scores on a 0&ndash;100 scale and combines them into a weighted composite score (clamped between 40 and 98):
     </p>
+    <ol style="padding-left:22px;margin-top:8px;">
+      <li><strong>Keyword &amp; Skill Match (30% weight):</strong> Calculated by <code>auditKeywordMatch</code>. When you paste a job description longer than 25 characters, it checks for explicit requirement headers (such as <code>Required Skills:</code> or <code>Technical Competencies:</code>). If present, it scores directly against those extracted items using alias expansion (<code>SKILL_KEYWORD_ALIASES</code>, mapping terms like <code>rest api</code> to <code>fastapi</code> or <code>flask</code>, and <code>sql</code> to <code>mysql</code> or <code>postgresql</code>). For unstructured job descriptions, it blends 75% matched known tech skills and compound phrases with 25% of the top 12 non-stopword domain terms. If no job description is provided, it benchmarks against the matching profile in <code>ROLE_PROFILES</code>.</li>
+      <li><strong>Experience Relevance (30% weight):</strong> Calculated by <code>auditExperienceRelevance</code> and <code>detectSeniority</code>, which classifies the resume as <code>junior</code>, <code>mid</code>, or <code>senior</code>/<code>lead</code>. For junior/fresher resumes lacking formal work history, strong academic or personal projects (scoring 65 or higher in project depth) count directly toward applied experience (92%&ndash;95% of the project score), boosted by up to 10 points when three or more numerical metrics are present. Chronological date ranges are also scanned by <code>detectEmploymentGaps</code> to flag gaps exceeding six months neutrally.</li>
+      <li><strong>Quantifiable Impact (15% weight):</strong> Calculated by <code>auditQuantifiableImpact</code>. Every bullet line is tested against a metric pattern matching percentages (<code>%</code>), currency amounts, multipliers (<code>x</code>, <code>times</code>), scale units (<code>users</code>, <code>clients</code>, <code>k</code>, <code>m</code>), and latency or throughput terms (<code>ms</code>, <code>rps</code>, <code>qps</code>, <code>accuracy</code>). Resumes with 4 or more quantified bullets score 95; 2&ndash;3 score 85; 1 scores 75; and 0 drops to 55.</li>
+      <li><strong>Education &amp; Certifications (10% weight):</strong> Calculated by <code>auditEducationAndCerts</code>. Recognizing an education section starts at 88, adding +6 for engineering/CS/IT/ECE degree keywords, scaling up to 90 for CGPA &ge; 7.0 (or 70%) and 96 for CGPA &ge; 8.0 (or 80%), plus +5 when recognized certifications (AWS, Coursera, Udemy, Google, Microsoft, NPTEL, HackerRank, LeetCode) appear.</li>
+      <li><strong>ATS Compatibility (10% weight):</strong> Starts at 95 and deducts 15 points for each failed check across four pillars: Header &amp; Contact Info (both valid email and 7&ndash;15 digit phone found), Standard Section Headings (Education, Skills, and Projects recognized), Document Flow &amp; Layout (no pipe-separated table columns <code>  |  </code> and at least 250 total words), and Keyword Saturation (at least 8 distinct verified skills from <code>TECH_TAXONOMY</code>).</li>
+      <li><strong>Language Quality (5% weight):</strong> Calculated by <code>auditLanguageQuality</code> starting at 95 (floor 55). It deducts 6 points for each weak passive opener (<code>responsible for</code>, <code>worked on</code>, <code>assisted in</code>, <code>helped</code>, <code>handled</code>, <code>duties included</code>), 5 points for verbose bullets exceeding 30 words, and 4 points if mixed present and past action verbs appear across bullets.</li>
+    </ol>
     <p>
-      <strong>Examples of metrics that score positively:</strong> "reduced page load time by 60%", "managed a ₹15 lakh project budget", "increased test coverage from 42% to 89%", "served 12,000 daily active users", "led a 7-person cross-functional team", "cut customer support tickets by 35% after feature launch".
-    </p>
-    <p>
-      <strong>How to improve:</strong> Go through every bullet in your experience and projects section and ask: is there a number that belongs here? Even estimated numbers based on reasonable assumptions are acceptable — "approximately 500 users" is better than "several users". Aim for at least one metric per experience role and one per project.
-    </p>
-
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">5. Formatting and Parsability (10 points)</h2>
-    <p>
-      This dimension evaluates whether your resume's structure is ATS-friendly. ResumeReviewer checks for signals of poor formatting: use of tables (which scramble when parsed), multi-column layouts, non-standard fonts, missing white space, excessively long paragraphs in experience bullets, and unusual file encoding.
-    </p>
-    <p>
-      <strong>What to fix for full marks:</strong> Use a single-column layout. Keep bullet points to 1–2 lines each. Use standard fonts (Calibri, Arial, Georgia). Ensure section headers are clearly distinct from body text. Submit as PDF or DOCX — not JPG, PNG, or scanned PDFs. See our <a href="resume-format-guide.html" style="color:#2563eb;">full resume format guide</a> for a detailed formatting checklist.
+      If you enter a specific target role, the final overall score blends 70% of this six-dimension composite with 30% of <code>targetRoleFit.fitPercentage</code>, and assigns grades from <code>A+</code> (&ge; 90) and <code>A</code> (&ge; 80) down to <code>D</code> (&lt; 46).
     </p>
 
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">6. Bonus Points: Certifications and Online Presence (5 points)</h2>
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">3. Illustrative Example: How Edits Move the Exact Checks</h2>
     <p>
-      The final 5 points are bonus points awarded for the presence of relevant certifications (AWS, Google, Microsoft, NPTEL, Coursera, etc.) and verifiable professional profile links (LinkedIn, GitHub, personal portfolio). These signals are especially important for roles in technology and data, where verified credentials carry weight beyond the resume itself.
+      <strong>Illustrative example</strong> (synthetic snippet created to demonstrate scoring behavior, not real user data):
+    </p>
+    <blockquote style="border-left:3px solid #cbd5e1;margin:12px 0;padding:12px 16px;background:#f8fafc;color:#334155;">
+      <strong>Before:</strong><br>
+      <em>My Stuff</em><br>
+      &bull; Responsible for making a REST API and worked on database queries in college project.<br>
+      &bull; Helped in testing the backend server before demo.
+    </blockquote>
+    <blockquote style="border-left:4px solid #2563eb;margin:12px 0;padding:12px 16px;background:#f0f6ff;border-radius:4px;color:#1e293b;">
+      <strong>After:</strong><br>
+      <em>Projects</em><br>
+      <strong>Campus Event API</strong> | Node.js, Express, PostgreSQL, Docker, Git<br>
+      &bull; Engineered 12 REST API endpoints in Node.js and PostgreSQL, reducing query latency by 38% for 600+ active student users.<br>
+      &bull; Automated unit tests with Jest and containerised the service with Docker, cutting setup time from 45 minutes to 4 minutes.
+    </blockquote>
+    <p>
+      <strong>Which code checks this affects:</strong> Changing &ldquo;My Stuff&rdquo; to <code>Projects</code> fixes the strict heading regex so both <code>validateResumeDocument</code> and the ATS Standard Section Headings pillar recognize the section. Replacing &ldquo;Responsible for&rdquo; and &ldquo;Helped in&rdquo; removes two &minus;6 penalties in <code>auditLanguageQuality</code>. Adding <code>38%</code>, <code>600+ active student users</code>, and <code>45 minutes</code> moves those bullets from <code>weak_bullets</code> to <code>strong_bullets</code> in <code>auditQuantifiableImpact</code>. Naming concrete technologies (<code>Node.js</code>, <code>Express</code>, <code>PostgreSQL</code>, <code>Docker</code>, <code>Git</code>, <code>Jest</code>, <code>REST API</code>) moves the resume closer to the 8-skill ATS Keyword Saturation threshold.
     </p>
 
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">What Score Should You Aim For?</h2>
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">4. ATS-Readable Output: Custom PDF-1.4 Vector Export</h2>
     <p>
-      For campus placements and entry-level roles: aim for <strong>70+</strong> in standard mode and <strong>75+</strong> in tailored mode against the specific JD. For mid-level and senior roles at product companies: aim for <strong>80+</strong>. Scores above 90 indicate a very well-optimised resume. A score below 60 almost always means one or more major sections are missing, the keyword gap is large, or the formatting has serious parsability issues.
+      After editing bullets inside the Resume Editor, exporting via browser screenshot tools like <code>html2canvas</code> would turn your text into pixels that ATS parsers cannot read. Instead, <code>generateAtsVectorPdf</code> in <code>resume-editor.js</code> constructs a pure PDF-1.4 binary stream directly in JavaScript using standard Type 1 fonts and explicit PDF text operators (<code>BT ... Tf ... Tm (...) Tj ET</code>) on an A4 page grid. Because every character is stored as vector text rather than a raster image, your exported resume remains selectable and parsable when re-uploaded. See our <a href="ats-keywords-guide.html" style="color:#2563eb;">ATS keywords guide</a> and <a href="resume-for-freshers.html" style="color:#2563eb;">fresher resume guide</a> to optimize your content before exporting.
     </p>
 
     <div style="margin-top:36px;padding:18px 20px;background:#f0f6ff;border-left:4px solid #2563eb;border-radius:4px;">
-      <p style="margin:0;font-size:1rem;color:#1e293b;">Run your resume through <a href="index.html" style="color:#2563eb;font-weight:600;">ResumeReviewer</a> now and see your score breakdown across all six dimensions — free, in-browser, and instant.</p>
+      <p style="margin:0;font-size:1rem;color:#1e293b;">Test your resume against these exact scoring dimensions using <a href="index.html" style="color:#2563eb;font-weight:600;">ResumeReviewer</a>&mdash;parsing, scoring, and editing run in your browser (only optional Gemini API chat sends resume text to Google).</p>
     </div>
 
-    <div style="margin-top:35px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;gap:20px;flex-wrap:wrap;font-size:0.95rem;">
-      <a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:600;">← Back to ResumeReviewer</a>
+    <div style="margin-top:28px;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.93rem;color:#334155;">
+      <strong>Written by Saravan Prasanna K U, creator of ResumeReviewer</strong> &middot; <a href="about.html" style="color:#2563eb;text-decoration:none;">About the creator</a><br>
+      <span style="color:#64748b;font-size:0.88rem;">Last updated: December 3, 2026</span>
+    </div>
+
+    <div style="margin-top:30px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;gap:20px;flex-wrap:wrap;font-size:0.95rem;">
+      <a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:600;">&larr; Back to ResumeReviewer</a>
       <a href="blog.html" style="color:#475569;text-decoration:none;">Blog</a>
       <a href="ats-keywords-guide.html" style="color:#475569;text-decoration:none;">ATS Keywords Guide</a>
-      <a href="resume-format-guide.html" style="color:#475569;text-decoration:none;">Resume Format Guide</a>
-      <a href="resume-tips.html" style="color:#475569;text-decoration:none;">10 ATS Resume Tips</a>
+      <a href="resume-for-freshers.html" style="color:#475569;text-decoration:none;">Resume for Freshers</a>
+      <a href="resume-mistakes-india.html" style="color:#475569;text-decoration:none;">Resume Mistakes India</a>
       <a href="faq.html" style="color:#475569;text-decoration:none;">FAQ</a>
       <a href="privacy.html" style="color:#475569;text-decoration:none;">Privacy Policy</a>
     </div>
