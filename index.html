@@ -47,11 +47,11 @@
     <div class="header-actions">
       <!-- Data Privacy & Security Transparency Badge -->
       <div class="privacy-trust-chip"
-        title="100% In-Browser Local Memory Processing. No candidate resumes or PII are retained on remote servers.">
+        title="Resume analysis runs in your browser with no server uploads. Only optional user-supplied Gemini API chat sends resume text directly to Google.">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         </svg>
-        <span>100% Private &amp; In-Browser</span>
+        <span>In-Browser &amp; Private</span>
       </div>
 
       <!-- Platform Switcher Navigation -->
@@ -131,7 +131,7 @@
             </button>
           </div>
           <p class="api-key-note">
-            Your key stays 100% private in local browser storage. Free keys available at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.
+            Your key is stored only in your browser's localStorage and never sent to our servers. When active, AI chat sends your messages and up to 8,000 characters of your resume text directly to Google's Gemini API (job description and target role are not sent). Free keys available at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.
           </p>
         </div>
       </div>
@@ -185,8 +185,7 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
-          <span><strong>Privacy Guarantee:</strong> 100% in-browser parsing. Zero candidate data or PII is transmitted
-            to external databases.</span>
+          <span><strong>In-Browser Processing:</strong> Resume parsing, scoring, and editing run in your browser with no server uploads. (Only optional Gemini API chat sends up to 8,000 resume characters directly to Google.)</span>
         </div>
       </div>
 
@@ -674,6 +673,9 @@
           </svg>
         </button>
       </div>
+      <p class="api-key-note" style="margin-top: 6px; padding: 0 4px;">
+        Optional: if you add your own Gemini API key, your resume text is sent to Google to generate replies.
+      </p>
     </section>
 
   </main><!-- /main-grid -->
@@ -729,7 +731,7 @@
   <section aria-label="About ResumeReviewer" style="max-width:860px;margin:0 auto;padding:32px 20px 40px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#374151;font-size:0.97rem;line-height:1.75;border-top:1px solid #e5e7eb;">
     <h2 style="font-size:1.15rem;color:#0f172a;margin-bottom:12px;">Free ATS Resume Checker &amp; Career Coach for Indian Job Seekers</h2>
     <p>
-      ResumeReviewer is a free, 100% private ATS resume analyser built specifically for Indian graduates, freshers, and early-career professionals preparing for campus placements, off-campus drives, and competitive job applications. The tool runs entirely in your browser — your resume is never uploaded to any server.
+      ResumeReviewer is a free, privacy-focused ATS resume analyser built specifically for Indian graduates, freshers, and early-career professionals preparing for campus placements, off-campus drives, and competitive job applications. Resume parsing, scoring, editing, score potential, and PDF export run entirely in your browser—no resume text, target role, or job description is sent to any server (only if you optionally save your own Gemini API key in browser storage are chat messages and up to 8,000 characters of resume text sent directly to Google&rsquo;s Gemini API).
     </p>
     <p>
       Upload your resume (PDF, DOCX, or TXT) and receive an instant ATS compatibility score across six dimensions: section completeness, keyword match against your target role or job description, action verb strength, quantified impact metrics, formatting parsability, and certifications. The tailored mode lets you paste any job description and get a precise keyword gap report showing exactly which skills are missing from your resume.

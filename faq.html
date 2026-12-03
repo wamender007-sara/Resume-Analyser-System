@@ -15,12 +15,12 @@
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">1. Is my resume data safe and private?</h2>
     <p>
-      Yes, 100%. ResumeReviewer is architected with a strict privacy-first, client-side model. All document parsing, text extraction, and ATS diagnostics happen directly inside your web browser's local memory on your own device.
+      Resume analysis, scoring, resume editing, score potential calculations, PDF export, and the staff batch audit run entirely inside your web browser on your own device—no resume text, target role, or job description is sent to any server. The AI Career Coach chat also runs locally by default. Only if you optionally save your own Gemini API key will chat messages and up to the first 8,000 characters of your resume text be sent directly from your browser to Google&rsquo;s Gemini API to generate replies. The site owner never receives this data, and your job description and target role are never sent.
     </p>
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">2. Do you store or upload my resume to any server?</h2>
     <p>
-      No. Your resume file is never uploaded to our servers, saved in any external cloud database, or shared with third-party recruiters. Once you close or refresh your browser tab, your session data can be cleared immediately.
+      No. Your resume, target role, and job description are never uploaded to our servers or stored in any external database by us. If you optionally add your own Gemini API key, it is saved only in your browser&rsquo;s <code>localStorage</code> and can be cleared anytime. Please also note that the site loads third-party resources (Google Fonts, CDN scripts such as pdf.js, mammoth, jszip, and html2pdf, and Google AdSense, which may use advertising cookies), and clicking outbound job-search links on the Opportunities page may include your role and a few skill keywords in the search URL (never your resume text).
     </p>
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">3. What file formats are supported?</h2>
