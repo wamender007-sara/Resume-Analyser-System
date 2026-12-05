@@ -60,7 +60,19 @@
       If your resume lists internships or education dates with a chronological gap larger than 6 months, <code>detectEmploymentGaps</code> flags the transition period neutrally so you remember to explain it via upskilling or capstone work. At the same time, keeping fewer than 8 recognized technologies from <code>TECH_TAXONOMY</code> fails the ATS Keyword Saturation pillar (&minus;15 points), while listing buzzwords you cannot explain invites elimination in technical interviews.
     </p>
 
-    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">9. Illustrative Example: Fixing Common Indian Resume Habits</h2>
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">9. Exotic Fonts, Header/Footer Contact Placement, and Inconsistent Dates</h2>
+    <p>
+      Several formatting habits break extraction even before scoring starts:
+    </p>
+    <ul style="padding-left:22px;margin-top:8px;">
+      <li><strong>Exotic or decorative fonts:</strong> Custom downloadable scripts can embed poorly in PDF text streams and decode as garbled characters. Stick to widely supported fonts such as Arial, Calibri, Helvetica, Times New Roman, or Georgia.</li>
+      <li><strong>Contact details inside Word/PDF headers or footers:</strong> Many external ATS parsers skip document header and footer zones entirely, leaving your phone number and email undetected. Always place contact information in the main document body.</li>
+      <li><strong>Inconsistent date formats:</strong> Mixing styles like <code>05/2023</code>, <code>June 2023</code>, and <code>2023 - Present</code> makes external tenure parsers miscalculate experience and prevents <code>detectEmploymentGaps</code> from reading your timeline cleanly. Use one consistent pattern such as <code>May 2024 &ndash; Jul 2024</code> or <code>05/2024 &ndash; 07/2024</code>.</li>
+      <li><strong>Misspelled skill names:</strong> Automated matchers check exact strings and patterns—typos like <code>Phyton</code> or <code>Kubernets</code> mean those skills are treated as missing.</li>
+      <li><strong>Unclear file names (for human recruiters):</strong> Note that ResumeReviewer&rsquo;s <code>analysis-engine.js</code> checks your document text and does not score resume file names (it only inspects filename hints in <code>validateResumeDocument</code> to catch misplaced certificates or lab manuals). Still, for human recruiters and placement folders, use a clean filename like <code>FirstName_LastName_Role_Resume.pdf</code> rather than <code>Document1.pdf</code> or <code>Resume_Final_v3.pdf</code>.</li>
+    </ul>
+
+    <h2 style="color:#1e293b;font-size:1.3rem;margin-top:28px;">10. Illustrative Example: Fixing Common Indian Resume Habits</h2>
     <p>
       <strong>Illustrative example</strong> (synthetic sample showing common mistakes, not real user data):
     </p>
@@ -89,7 +101,7 @@
 
     <div style="margin-top:28px;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.93rem;color:#334155;">
       <strong>Written by Saravan Prasanna K U, creator of ResumeReviewer</strong> &middot; <a href="about.html" style="color:#2563eb;text-decoration:none;">About the creator</a><br>
-      <span style="color:#64748b;font-size:0.88rem;">Last updated: December 3, 2026</span>
+      <span style="color:#64748b;font-size:0.88rem;">Last updated: December 5, 2026</span>
     </div>
 
     <div style="margin-top:30px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;gap:20px;flex-wrap:wrap;font-size:0.95rem;">

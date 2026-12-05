@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/resume-tips.html",
+      "destination": "/resume-mistakes-india.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/cover-letter-basics.html",
+      "destination": "/blog.html",
+      "statusCode": 301
+    }
+  ]
+}
