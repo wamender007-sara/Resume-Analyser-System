@@ -25,12 +25,12 @@
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">3. What file formats are supported?</h2>
     <p>
-      ResumeReviewer supports standard text-based <strong>PDF (.pdf)</strong>, <strong>Microsoft Word (.docx)</strong>, and plain text (<strong>.txt</strong>) files. For the best ATS compatibility, avoid uploading scanned image-only PDFs where text cannot be highlighted.
+      ResumeReviewer supports standard text-based <strong>PDF (.pdf)</strong>, <strong>Microsoft Word (.docx and legacy .doc)</strong>, and plain text (<strong>.txt</strong>) files. Word documents are extracted through a 4-tier parser supporting modern XML <code>.docx</code> files as well as legacy binary <code>.doc</code> files, though <code>.docx</code> or text-selectable <code>.pdf</code> files preserve line structure most reliably. Avoid scanned image-only PDFs where text cannot be highlighted.
     </p>
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">4. How is the ATS score calculated?</h2>
     <p>
-      Our multi-dimensional scoring engine evaluates your resume across key criteria used by real Applicant Tracking Systems: section completeness (Contact, Summary, Experience, Education, Skills), keyword alignment with your target role or job description, measurable impact metrics, action verb strength, and formatting parsability.
+      ResumeReviewer calculates your overall score deterministically inside your browser using six weighted dimensions: <strong>Keyword &amp; Skill Match (30%)</strong>, <strong>Experience Relevance (30%)</strong>, <strong>Quantifiable Impact (15%)</strong>, <strong>Education &amp; Certifications (10%)</strong>, <strong>ATS Compatibility (10%)</strong>, and <strong>Language Quality (5%)</strong>. For a full technical breakdown of every threshold and rule, read <a href="how-ats-score-works.html" style="color: #2563eb; text-decoration: underline;">How ResumeReviewer&rsquo;s ATS Score Is Calculated</a>.
     </p>
 
     <h2 style="color: #1e293b; font-size: 1.25rem; margin-top: 25px;">5. Is ResumeReviewer completely free to use?</h2>

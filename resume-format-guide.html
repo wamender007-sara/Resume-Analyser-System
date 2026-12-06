@@ -4,52 +4,99 @@
   <meta charset="UTF-8">
   <link rel="canonical" href="https://www.resumereviewer.in/resume-format-guide.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Write a Resume That Passes ATS in 2026 - ResumeReviewer</title>
+  <meta name="description" content="ResumeReviewer's formatting and PDF export guide—explaining PDF line reconstruction, hyperlink annotation extraction, 4-tier Word parsing, pipe-column checks, and vector PDF-1.4 export." />
+  <title>ResumeReviewer's Formatting and PDF Export Guide | ResumeReviewer</title>
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290314052095151" crossorigin="anonymous"></script>
 </head>
 <body>
   <div style="max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; color: #222;">
-    <h1 style="color: #0f172a; margin-bottom: 15px; font-size: 2rem; line-height: 1.3;">How to Write a Resume That Passes ATS in 2026</h1>
+
+    <p style="margin-bottom:8px;"><a href="blog.html" style="color:#2563eb;text-decoration:none;font-size:0.9rem;">&larr; Blog</a></p>
+    <h1 style="color: #0f172a; margin-bottom: 12px; font-size: 2rem; line-height: 1.3;">ResumeReviewer&rsquo;s Formatting and PDF Export Guide</h1>
     <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 25px;">Written by Saravan Prasanna K U, creator of ResumeReviewer</p>
 
-    <p style="font-size: 1.05rem; color: #334155; margin-bottom: 30px;">
-      Many mid-size and enterprise employers use Applicant Tracking Systems (ATS) to parse, score, and rank incoming job applications. Writing a resume that appeals to both algorithmic parsers and human hiring managers requires deliberate formatting and strategic phrasing. Follow this guide to structure an ATS-ready resume.
+    <p style="font-size: 1.05rem; color: #334155; margin-bottom: 26px;">
+      A resume can have strong projects and still score poorly if the file cannot be extracted cleanly. Before ResumeReviewer evaluates your skills or metrics, it reads your uploaded file inside your browser using <code>pdf-parser.js</code> and checks structural rules in <code>analysis-engine.js</code>. Knowing exactly how text extraction, layout checks, and vector PDF export work helps you format a resume that parses accurately every time.
     </p>
 
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">1. Choosing the Right Resume Format: Reverse-Chronological vs. Functional</h2>
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">1. How <code>extractTextFromPDF</code> Handles Lines and Hyperlinks</h2>
     <p>
-      When applying through online job portals, the reverse-chronological format is the gold standard. It lists your most recent work experience, internships, and academic projects first, moving backward in time. Automated parsers are specifically trained to extract timelines and career progression from chronological layouts. In contrast, functional or skills-only formats obscure employment dates and detach accomplishments from specific roles, frequently causing ATS software to misinterpret your total years of experience. Unless you are making a radical mid-career pivot, always choose a clean, single-column reverse-chronological structure.
+      Many browser tools flatten PDF text items into a single string with spaces, which merges section headings directly into the bullet points below them. In <code>pdf-parser.js</code>, <code>extractTextFromPDF</code> inspects every text item returned by PDF.js on each page along with its vertical baseline coordinate (<code>item.transform[5]</code>, rounded to the nearest unit). Whenever the vertical gap between two consecutive items exceeds <strong>3 units</strong> (<code>Math.abs(currentY - lastY) &gt; 3</code>), or PDF.js reports an explicit end-of-line flag (<code>item.hasEOL</code>), the parser inserts a line break.
     </p>
-
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">2. Determining the Ideal Resume Length</h2>
     <p>
-      For university students, freshers, and early-career professionals with under five years of industry experience, a crisp one-page resume is strongly recommended. A focused single page forces you to highlight only your highest-impact projects and internships. Candidates with more than five to seven years of specialized technical or leadership history may extend to two pages, provided every bullet point adds measurable value.
+      For layout, this means single-column resumes preserve clean line separation: your name stays on its own line, your section headers start cleanly on new lines, and your bullet items remain distinct. By contrast, two-column templates place unrelated blocks at the same vertical Y-coordinate across left and right columns, causing items from both columns to merge onto the same extracted line.
     </p>
-
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">3. Structuring Essential Resume Sections</h2>
     <p>
-      ATS algorithms rely on standard section headings to categorize your career data accurately. Start with <strong>Contact Information</strong> at the very top of the main body (never inside document headers), including your full name, phone number, professional email, location, and LinkedIn or GitHub links. Follow with a concise <strong>Professional Summary</strong> (2–3 lines defining your core expertise), <strong>Work Experience</strong> (or Internships and Projects for freshers), <strong>Education</strong> (degree, institution, graduation year, and CGPA), and a dedicated <strong>Skills</strong> section categorized by programming languages, frameworks, and tools.
+      <code>extractTextFromPDF</code> also runs <code>page.getAnnotations()</code> on each page to collect clickable URI annotations (<code>ann.url</code> or <code>ann.unsafeUrl</code>) and appends them to the extracted text. That rescues clickable LinkedIn, GitHub, or portfolio links attached to text labels or icons. Even so, including plain-text URLs such as <code>linkedin.com/in/your-name</code> and <code>github.com/your-handle</code> ensures both ResumeReviewer and external ATS systems detect them reliably.
     </p>
 
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">4. Leading with Strong Action Verbs</h2>
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">2. What the 4-Tier Word Parser Means for <code>.docx</code> vs. <code>.doc</code> Files</h2>
     <p>
-      Passive phrases like "Responsible for maintaining" or "Worked on team projects" dilute your personal contribution. Begin every experience and project bullet point with a decisive, high-impact action verb that demonstrates ownership. Words such as <em>Architected</em>, <em>Engineered</em>, <em>Optimized</em>, <em>Automated</em>, <em>Spearheaded</em>, <em>Deployed</em>, and <em>Refactored</em> immediately signal initiative to both semantic scoring engines and hiring managers. Vary your verbs across bullet points to showcase a versatile range of technical and collaborative capabilities.
+      If you upload a Microsoft Word resume, <code>extractTextFromWord</code> in <code>pdf-parser.js</code> tries up to four extraction tiers in order, stopping as soon as it recovers at least 20 non-whitespace characters:
     </p>
-
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">5. Quantifying Achievements with Concrete Numbers</h2>
+    <ol style="padding-left:22px;margin-top:8px;">
+      <li><strong>Tier 1 (Mammoth.js):</strong> Extracts raw text from modern XML-based <code>.docx</code> files using the browser Mammoth library.</li>
+      <li><strong>Tier 2 (JSZip + XML parser):</strong> Opens the <code>.docx</code> archive via JSZip, reads <code>word/document.xml</code>, and runs <code>parseDocxXml</code>, converting paragraph endings (<code>&lt;/w:p&gt;</code>), line breaks (<code>&lt;w:br&gt;</code>), and tabs (<code>&lt;w:tab&gt;</code>) into plain-text breaks.</li>
+      <li><strong>Tier 3 (Native browser ZIP + <code>DecompressionStream</code>):</strong> If CDN libraries are unavailable, <code>findZipEntry</code> scans raw bytes for the ZIP local file header (<code>0x04034b50</code>) to locate <code>word/document.xml</code>, decompresses raw deflate streams (compression method <code>8</code>) via the browser&rsquo;s built-in <code>DecompressionStream('deflate-raw')</code> API, and runs <code>parseDocxXml</code>.</li>
+      <li><strong>Tier 4 (Legacy binary <code>.doc</code> scanner):</strong> For older Word 97&ndash;2003 binary <code>.doc</code> files, <code>extractTextFromLegacyDoc</code> scans raw bytes for readable UTF-16LE sequences (minimum 8 characters) and ASCII sequences (minimum 10 characters), deduplicating lines of 3 or more characters.</li>
+    </ol>
     <p>
-      Metrics transform vague duties into verifiable proof of competence. Instead of writing that you "improved application speed and fixed bugs," specify the scope and outcome: <em>"Optimized database indexing and API caching in Node.js, reducing average response latency by 42% for 15,000+ active users."</em> Incorporate percentages, latency reductions, dataset sizes, revenue impact, or hours saved through automation. Even in academic projects, you can quantify model accuracy, test coverage percentages, or the volume of records processed.
+      <strong>Practical takeaway:</strong> Modern <code>.docx</code> files preserve exact paragraph boundaries from XML, while legacy binary <code>.doc</code> files rely on raw byte scanning that cannot guarantee clean line order and can pick up trailing document metadata. Export as <code>.docx</code> or text-based <code>.pdf</code> whenever possible, and avoid password-protected files.
     </p>
 
-    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 25px;">6. Tailoring Your Resume to Each Job Description</h2>
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">3. The Pipe-Column Check and the 250-Word Minimum</h2>
     <p>
-      Submitting an identical, generic resume to fifty companies rarely yields interviews. Before applying, carefully analyze the target job description to identify recurring hard skills, frameworks, and domain terminology. Mirror the exact phrasing used by the employer—for example, including both "CI/CD pipelines" and "GitHub Actions" if specified in the posting—within your skills list and project descriptions. Honest, targeted alignment drastically boosts your keyword match score.
+      Inside <code>analyseResumeLocally</code>, the ATS Compatibility dimension starts at <strong>95</strong> and subtracts <strong>15 points</strong> for each warning across four pillars (down to a floor of 35). The <strong>Document Flow &amp; Layout</strong> pillar checks two concrete conditions:
+    </p>
+    <ul style="padding-left:22px;margin-top:8px;">
+      <li><strong>No double-spaced pipe columns (<code>  |  </code>):</strong> If your extracted text contains <code>  |  </code> (two spaces, a pipe character, and two spaces), the engine flags a multi-column layout hazard because table-formatted columns frequently scramble during parsing. Avoid building side-by-side contact bars or skill tables separated by wide pipes.</li>
+      <li><strong>At least 250 words:</strong> If <code>wordCount &lt; 250</code>, the pillar issues a warning that content density is too low for reliable ATS keyword ranking. Separately, <code>validateResumeDocument</code> rejects documents under <strong>40 words</strong> altogether, and <code>junior</code> calibration deducts points below <strong>50 words</strong> (capped at 55) or warns gently below <strong>120 words</strong>.</li>
+    </ul>
+
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">4. Standard Section Headings Recognized by the Parser</h2>
+    <p>
+      Both <code>validateResumeDocument</code> and the <strong>Standard Section Headings</strong> ATS pillar rely on strict line-start or colon-terminated section headers. A document needs at least <strong>2</strong> recognized sections to pass validation, and the ATS headings pillar requires <code>Education</code>, <code>Skills</code>, and <code>Projects</code> to all be detected:
+    </p>
+    <ul style="padding-left:22px;margin-top:8px;">
+      <li><strong>Summary:</strong> <code>Summary</code>, <code>Professional Summary</code>, <code>Career Objective</code>, <code>Profile</code>, <code>About Me</code>, or <code>Overview</code>.</li>
+      <li><strong>Experience:</strong> <code>Experience</code>, <code>Work Experience</code>, <code>Employment</code>, <code>Work History</code>, or <code>Internship</code>.</li>
+      <li><strong>Skills:</strong> <code>Skills</code>, <code>Technical Skills</code>, <code>Core Competencies</code>, <code>Technologies</code>, <code>Tech Stack</code>, or <code>Tools</code>.</li>
+      <li><strong>Projects:</strong> <code>Projects</code>, <code>Key Projects</code>, <code>Academic Projects</code>, or <code>Personal Projects</code>.</li>
+      <li><strong>Education &amp; Certifications:</strong> <code>Education</code>, <code>Academic Background</code>, <code>Qualifications</code> (or degree cues like <code>B.Tech</code>, <code>B.E</code>, <code>BCA</code>, <code>MCA</code>), and <code>Certifications</code>, <code>Licenses</code>, or <code>Courses</code>.</li>
+    </ul>
+
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">5. Why <code>generateAtsVectorPdf</code> Beats Screenshot-Based PDFs</h2>
+    <p>
+      Many web resume builders generate PDFs by taking a screenshot of HTML using canvas rendering and embedding that image inside a PDF wrapper. Visually it looks crisp, but to <code>PDF.js</code> and corporate ATS parsers, a screenshot PDF contains <strong>zero selectable characters</strong>&mdash;so extracted text comes back empty or under 40 words and fails validation.
+    </p>
+    <p>
+      In <code>resume-editor.js</code>, <code>generateAtsVectorPdf</code> solves this by writing a raw <strong><code>%PDF-1.4</code></strong> binary file directly in JavaScript on an A4 canvas (<strong>595.28 &times; 841.89 pt</strong> with <strong>40 pt</strong> margins). It declares three standard Type 1 fonts (<code>Helvetica-Bold</code>, <code>Helvetica</code>, and <code>Helvetica-Oblique</code> with <code>WinAnsiEncoding</code>), sanitizes curly quotes and bullets into clean ASCII, and writes every heading and bullet as native PDF text operators (<code>BT /F2 9.5 Tf ... Tm (...) Tj ET</code>) indexed by a byte-offset <code>xref</code> table. Every word you export remains selectable, searchable, and parsable when re-uploaded.
     </p>
 
-    <div style="margin-top: 40px; padding: 20px; background-color: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px;">
-      <p style="margin: 0; font-size: 1.05rem; color: #1e293b;">
-        Ready to see how your current resume performs against modern hiring algorithms? <a href="index.html" style="color: #2563eb; font-weight: 600; text-decoration: underline;">Test and optimize your resume right now with the free ResumeReviewer tool &rarr;</a>
+    <h2 style="color: #1e293b; font-size: 1.3rem; margin-top: 26px;">6. Illustrative Example: Fixing Layout Extraction Hazards</h2>
+    <p>
+      <strong>Illustrative example</strong> (synthetic snippet created to demonstrate parser behavior, not real user data):
+    </p>
+    <blockquote style="border-left:3px solid #cbd5e1;margin:12px 0;padding:12px 16px;background:#f8fafc;color:#334155;">
+      <strong>Before (Layout Hazards):</strong><br>
+      <em>What I Know</em> &nbsp;|&nbsp; <em>Where I Studied</em><br>
+      Python  |  React  |  SQL &nbsp;|&nbsp; B.Tech CSE 2026<br>
+      (Exported from a two-column image canvas PDF, 32 selectable words)
+    </blockquote>
+    <blockquote style="border-left:4px solid #2563eb;margin:12px 0;padding:12px 16px;background:#f0f6ff;border-radius:4px;color:#1e293b;">
+      <strong>After (Linear Vector Structure):</strong><br>
+      <strong>Skills:</strong> Python, React.js, SQL, PostgreSQL, Node.js, Express.js, Git, Docker<br>
+      <strong>Education:</strong> B.Tech in Computer Science and Engineering, 2026 (CGPA: 8.2 / 10)<br>
+      <strong>Projects:</strong> (280+ total selectable words across single-column sections exported via <code>generateAtsVectorPdf</code>)
+    </blockquote>
+    <p>
+      <strong>Which code checks this affects:</strong> Switching from an image canvas to native vector text raises selectable text above the 40-word gate in <code>validateResumeDocument</code> and the 250-word Document Flow &amp; Layout threshold. Removing double-spaced pipe columns (<code>  |  </code>) clears the pipe-column layout penalty (&minus;15). Renaming creative labels to <code>Skills</code>, <code>Education</code>, and <code>Projects</code> clears the Standard Section Headings check (&minus;15), while listing 8 verified skills passes Keyword Saturation. See <a href="how-ats-score-works.html" style="color:#2563eb;">how the ATS score is calculated</a> and <a href="resume-mistakes-india.html" style="color:#2563eb;">common resume mistakes in India</a> for the full checklist.
+    </p>
+
+    <div style="margin-top: 36px; padding: 18px 20px; background-color: #f0f6ff; border-left: 4px solid #2563eb; border-radius: 4px;">
+      <p style="margin: 0; font-size: 1rem; color: #1e293b;">
+        Upload your PDF or Word resume in <a href="index.html" style="color: #2563eb; font-weight: 600;">ResumeReviewer</a> to verify that your headings, links, and layout extract cleanly&mdash;then export a native vector PDF from the Resume Editor inside your browser.
       </p>
     </div>
 
@@ -62,6 +109,7 @@
       <a href="index.html" style="color: #2563eb; text-decoration: none; font-weight: 600;">&larr; Back to ResumeReviewer</a>
       <a href="blog.html" style="color: #475569; text-decoration: none;">Blog</a>
       <a href="about.html" style="color: #475569; text-decoration: none;">About</a>
+      <a href="how-ats-score-works.html" style="color: #475569; text-decoration: none;">How ATS Score Works</a>
       <a href="resume-mistakes-india.html" style="color: #475569; text-decoration: none;">Resume Mistakes India</a>
       <a href="faq.html" style="color: #475569; text-decoration: none;">FAQ</a>
       <a href="contact.html" style="color: #475569; text-decoration: none;">Contact Us</a>
