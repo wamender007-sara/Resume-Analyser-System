@@ -114,6 +114,7 @@
 html {
   font-size: 14.5px;
   scroll-behavior: smooth;
+  scroll-padding-top: 112px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   width: 100%;
@@ -127,10 +128,12 @@ body {
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.55;
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
+  overflow-wrap: break-word;
   position: relative;
   background-image:
     radial-gradient(at 5% 5%, rgba(186, 230, 253, 0.85) 0px, transparent 55%),    /* Luminous Sky Blue */
@@ -147,6 +150,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+code {
+  overflow-wrap: anywhere;
 }
 
 button, input, select, textarea {
@@ -163,7 +171,9 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 2rem;
+  min-height: 58px;
+  height: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-right)) 0.75rem max(2rem, env(safe-area-inset-left));
   background: rgba(235, 244, 252, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -329,7 +339,7 @@ button, input, select, textarea {
   box-sizing: border-box;
 }
 
-@media (max-width: 1280px) {
+@media (min-width: 901px) and (max-width: 1280px) {
   .main-grid {
     grid-template-columns: 340px 1fr;
   }
@@ -340,22 +350,21 @@ button, input, select, textarea {
 
 @media (max-width: 900px) {
   .header {
-    padding: 0.65rem 1rem;
+    min-height: 56px;
+    height: auto;
+    padding: max(0.6rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.65rem max(1rem, env(safe-area-inset-left));
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.5rem 0.65rem;
   }
 
   .header-brand {
-    flex: 1;
+    order: 1;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
   .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    display: contents;
   }
 
   .privacy-trust-chip {
@@ -364,8 +373,9 @@ button, input, select, textarea {
 
   .portal-nav-switcher {
     order: 3;
+    flex: 0 0 100%;
     width: 100%;
-    margin-top: 0.25rem;
+    margin-top: 0.15rem;
     display: flex;
   }
 
@@ -378,8 +388,11 @@ button, input, select, textarea {
     text-align: center;
   }
 
-  .api-key-wrap {
+  .api-key-wrap,
+  .header-actions > .back-to-reviewer-btn {
     order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .main-grid {
@@ -417,7 +430,7 @@ button, input, select, textarea {
 
 @media (max-width: 600px) {
   .header {
-    padding: 0.6rem 0.75rem;
+    padding: max(0.55rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.6rem max(0.75rem, env(safe-area-inset-left));
   }
 
   .brand-name {
@@ -1404,7 +1417,7 @@ button, input, select, textarea {
 
 .section-bar-item {
   display: grid;
-  grid-template-columns: 140px 1fr 45px;
+  grid-template-columns: minmax(90px, 140px) 1fr auto;
   align-items: center;
   gap: 0.85rem;
 }
@@ -1873,7 +1886,7 @@ button, input, select, textarea {
 
 .suggested-roles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: 1.25rem;
 }
 
@@ -2459,8 +2472,10 @@ button, input, select, textarea {
 
 .resume-editor-window {
   width: 96vw;
+  width: 96dvw;
   max-width: 1160px;
   height: 94vh;
+  height: 94dvh;
   background: #f4f8fc;
   border-radius: var(--radius-lg);
   display: flex;
@@ -3361,7 +3376,7 @@ button, input, select, textarea {
 
 .role-dev-projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1rem;
 }
 
@@ -3419,7 +3434,7 @@ button, input, select, textarea {
 
 .role-dev-topics-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 0.65rem;
 }
 
@@ -3528,7 +3543,7 @@ button, input, select, textarea {
 
 .setting-item {
   flex: 1;
-  min-width: 260px;
+  min-width: min(100%, 260px);
 }
 .setting-item label {
   display: block;
@@ -3783,7 +3798,7 @@ button, input, select, textarea {
 
 .podium-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.25rem;
 }
 
@@ -3974,7 +3989,7 @@ button, input, select, textarea {
 }
 
 .input-search {
-  min-width: 220px;
+  min-width: min(100%, 220px);
 }
 
 .select-filter {
@@ -4662,8 +4677,10 @@ body.exporting-staff-pdf #batchProgressWrap {
 
 .audit-modal-window {
   width: 90vw;
+  width: min(92vw, 920px);
   max-width: 920px;
   max-height: 88vh;
+  max-height: 88dvh;
   background: #f4f8fc;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
@@ -4712,8 +4729,9 @@ body.exporting-staff-pdf #batchProgressWrap {
 /* Toast Container */
 .toast-container {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  max-width: calc(100vw - 32px);
   z-index: 100000;
   display: flex;
   flex-direction: column;
@@ -5783,7 +5801,7 @@ body.exporting-staff-pdf #batchProgressWrap {
 
 .match-details {
   flex: 1;
-  min-width: 260px;
+  min-width: min(100%, 260px);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -5884,7 +5902,7 @@ body.exporting-staff-pdf #batchProgressWrap {
 
 .match-bar-empty .empty-info {
   flex: 1;
-  min-width: 240px;
+  min-width: min(100%, 240px);
 }
 
 .match-bar-empty .empty-title {
@@ -6055,7 +6073,7 @@ body.exporting-staff-pdf #batchProgressWrap {
 
 .search-input-wrap {
   flex: 1;
-  min-width: 280px;
+  min-width: min(100%, 280px);
   position: relative;
   display: flex;
   align-items: center;
@@ -6103,7 +6121,7 @@ body.exporting-staff-pdf #batchProgressWrap {
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 220px;
+  min-width: min(100%, 220px);
 }
 
 .location-select-wrap svg {
@@ -6338,7 +6356,7 @@ body.exporting-staff-pdf #batchProgressWrap {
    ========================================================================== */
 .opp-jobs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -6351,6 +6369,8 @@ body.exporting-staff-pdf #batchProgressWrap {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
   box-sizing: border-box;
   gap: 0.85rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
@@ -7100,28 +7120,34 @@ body.exporting-staff-pdf #batchProgressWrap {
     display: inline !important;
   }
 
-  /* Native Mobile App Header */
+  /* Responsive Mobile App Header (no fixed height clipping) */
   .header {
-    height: 56px !important;
-    padding: 0 1rem !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: max(0.55rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.6rem max(0.75rem, env(safe-area-inset-left)) !important;
     display: flex !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 0.5rem !important;
+    gap: 0.45rem 0.6rem !important;
     position: sticky !important;
     top: 0 !important;
     z-index: 1000 !important;
   }
 
   .header-brand {
+    order: 1 !important;
     gap: 0.6rem !important;
-    flex: 1 !important;
+    flex: 1 1 auto !important;
     min-width: 0 !important;
   }
 
   .brand-name {
-    font-size: 1.1rem !important;
+    font-size: 1.05rem !important;
     font-weight: 700 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .brand-tag {
@@ -7129,10 +7155,26 @@ body.exporting-staff-pdf #batchProgressWrap {
   }
 
   .header-actions {
+    display: contents !important;
+  }
+
+  .api-key-wrap,
+  .header-actions > .back-to-reviewer-btn {
+    order: 2 !important;
     margin-left: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .api-key-panel {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top) + 3.6rem) !important;
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    width: auto !important;
+    max-width: 340px !important;
+    margin-left: auto !important;
+    max-height: 75dvh !important;
+    overflow-y: auto !important;
   }
 
   .privacy-trust-chip {
@@ -7143,8 +7185,9 @@ body.exporting-staff-pdf #batchProgressWrap {
   .portal-nav-switcher {
     display: flex !important;
     order: 3 !important;
+    flex: 0 0 100% !important;
     width: 100% !important;
-    margin-top: 0.35rem !important;
+    margin-top: 0.15rem !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
@@ -7158,6 +7201,65 @@ body.exporting-staff-pdf #batchProgressWrap {
     justify-content: center !important;
     padding: 0.35rem 0.55rem !important;
     font-size: 0.75rem !important;
+  }
+
+  /* Mobile Modal, Resume Editor & Staff Portal Adaptation */
+  .resume-editor-backdrop {
+    padding: 0 !important;
+  }
+  .resume-editor-window {
+    width: 100vw !important;
+    width: 100dvw !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .editor-header {
+    padding: max(0.65rem, env(safe-area-inset-top)) 0.85rem 0.65rem !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+  .editor-fixes-banner {
+    padding: 0.5rem 0.85rem !important;
+  }
+  .editor-body-wrap {
+    padding: 0.75rem !important;
+  }
+  .editor-paper {
+    padding: 1.25rem 1rem !important;
+    min-height: auto !important;
+  }
+  .modal-backdrop {
+    padding: 0.5rem !important;
+  }
+  .audit-modal-window {
+    width: 100% !important;
+    max-height: 92vh !important;
+    max-height: 92dvh !important;
+  }
+  .audit-modal-header {
+    padding: 0.85rem 1rem !important;
+  }
+  .audit-modal-body {
+    padding: 1rem !important;
+  }
+  .pdf-cand-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .staff-main-container {
+    padding: 1rem 0.85rem 2.5rem !important;
+  }
+  .toolbar-controls {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+  .toast-container {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    max-width: none !important;
   }
 
   /* Completely remove floating bottom navigation bar */
@@ -7353,6 +7455,7 @@ body.exporting-staff-pdf #batchProgressWrap {
     width: 95%;
     max-width: 95%;
     max-height: 92vh;
+    max-height: 92dvh;
     border-radius: 12px;
     margin: auto;
   }
@@ -7369,6 +7472,7 @@ body.exporting-staff-pdf #batchProgressWrap {
   .role-intel-body {
     padding: 1.15rem;
     max-height: 65vh;
+    max-height: 62dvh;
     gap: 1rem;
   }
   .intel-process-step {
@@ -7608,7 +7712,7 @@ body.exporting-staff-pdf #batchProgressWrap {
   align-items: flex-start;
   gap: 1rem;
   flex: 1;
-  min-width: 280px;
+  min-width: min(100%, 280px);
 }
 
 .best-matching-icon {
@@ -7774,7 +7878,8 @@ body.exporting-staff-pdf #batchProgressWrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.5rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px solid #f1f5f9;
   margin-bottom: 0.15rem;
@@ -7825,7 +7930,7 @@ body.exporting-staff-pdf #batchProgressWrap {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 58%;
+  max-width: 100%;
 }
 
 .batch-eligibility-pill svg {
