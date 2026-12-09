@@ -681,6 +681,55 @@ export function checkNaturalKeywordUsage(resumeText, jdKeywords, formToGroup, ta
 }
 
 /**
+ * Compute verdict label strictly from must-have coverage first, then preferred coverage.
+ * Never warns about missing must-haves when all must-haves are matched.
+ */
+export function computeMatchLabel(counts, matchScore = 0) {
+  const mustTotal = counts?.must_have?.total || 0;
+  const mustMatched = counts?.must_have?.matched || 0;
+  const prefTotal = counts?.preferred?.total || 0;
+  const prefMatched = counts?.preferred?.matched || 0;
+
+  const mustRatio = mustTotal > 0 ? mustMatched / mustTotal : 1;
+  const prefRatio = prefTotal > 0 ? prefMatched / prefTotal : 1;
+
+  if (mustMatched === mustTotal) {
+    if (prefMatched === prefTotal) {
+      return {
+        text: matchScore === 100
+          ? 'Strong Match — All Detected Keywords Covered'
+          : 'Strong on Must-Haves & Preferred Skills',
+        toneClass: 'verdict-good'
+      };
+    }
+    if (prefRatio >= 0.5) {
+      return {
+        text: 'Strong on must-haves, add preferred skills if you have them',
+        toneClass: 'verdict-good'
+      };
+    }
+    return {
+      text: 'All must-haves matched — add genuine preferred skills to strengthen fit',
+      toneClass: 'verdict-mid'
+    };
+  }
+
+  if (mustRatio >= 0.6) {
+    return {
+      text: prefRatio >= 0.6
+        ? 'Good Coverage — Review Missing Must-Haves'
+        : 'Partial Match — Review Missing Must-Haves & Preferred Skills',
+      toneClass: 'verdict-mid'
+    };
+  }
+
+  return {
+    text: 'Low Alignment — Review Missing Must-Haves',
+    toneClass: 'verdict-low'
+  };
+}
+
+/**
  * Main deterministic JD vs Resume comparison function (pure, browser-safe).
  */
 export function runJdMatchAnalysis(resumeText, jobDescription, targetRole = 'auto') {
@@ -772,6 +821,8 @@ export function runJdMatchAnalysis(resumeText, jobDescription, targetRole = 'aut
   }
 
   const matchScore = Math.min(100, Math.max(0, Math.round((earnedWeight / Math.max(1, totalWeight)) * 100)));
+  const verdict = computeMatchLabel(counts, matchScore);
+  const isIndicative = jdKeywords.length < 8;
   const unnaturalWarnings = checkNaturalKeywordUsage(cleanResume, jdKeywords, formToGroup, targetRole, cleanJd);
 
   // Additional check: raw copied JD phrasing pasted inside resume
@@ -790,6 +841,8 @@ export function runJdMatchAnalysis(resumeText, jobDescription, targetRole = 'aut
   return {
     ok: true,
     matchScore,
+    verdict,
+    isIndicative,
     matched,
     missing,
     counts,
@@ -923,6 +976,8 @@ function initMatcherPage() {
   }
 
   function renderResults(res) {
+    const indicativeBannerEl = document.getElementById('matcherIndicativeBanner');
+    const indicativePillEl = document.getElementById('matcherIndicativePill');
     const scoreNumEl = document.getElementById('matcherScoreNum');
     const scoreVerdictEl = document.getElementById('matcherScoreVerdict');
     const scoreSummaryEl = document.getElementById('matcherScoreSummary');
@@ -932,29 +987,36 @@ function initMatcherPage() {
     const matchedListEl = document.getElementById('matcherMatchedList');
     const missingListEl = document.getElementById('matcherMissingList');
 
+    if (indicativeBannerEl) {
+      if (res.isIndicative) {
+        indicativeBannerEl.textContent = `Only ${res.jdKeywordCount} keywords were found in this job description. Paste the full job description for a more reliable score.`;
+        indicativeBannerEl.classList.remove('hidden');
+      } else {
+        indicativeBannerEl.classList.add('hidden');
+        indicativeBannerEl.textContent = '';
+      }
+    }
+    if (indicativePillEl) {
+      indicativePillEl.classList.toggle('hidden', !res.isIndicative);
+    }
+
     if (scoreNumEl) scoreNumEl.textContent = String(res.matchScore);
     if (ringFillEl) {
       const circumference = 314;
       const offset = circumference - (res.matchScore / 100) * circumference;
       ringFillEl.style.strokeDashoffset = String(offset);
-      ringFillEl.style.stroke = res.matchScore >= 75 ? '#10b981' : res.matchScore >= 50 ? '#0284c7' : '#ef4444';
+      const tone = res.verdict?.toneClass || '';
+      ringFillEl.style.stroke = tone === 'verdict-good' ? '#10b981' : tone === 'verdict-mid' ? '#0284c7' : '#ef4444';
     }
 
     if (scoreVerdictEl) {
-      if (res.matchScore >= 75) {
-        scoreVerdictEl.textContent = 'Strong Alignment';
-        scoreVerdictEl.className = 'verdict-pill verdict-good';
-      } else if (res.matchScore >= 50) {
-        scoreVerdictEl.textContent = 'Moderate Match — Review Missing Must-Haves';
-        scoreVerdictEl.className = 'verdict-pill verdict-mid';
-      } else {
-        scoreVerdictEl.textContent = 'Low Alignment — Key Gaps Detected';
-        scoreVerdictEl.className = 'verdict-pill verdict-low';
-      }
+      const verdict = res.verdict || computeMatchLabel(res.counts, res.matchScore);
+      scoreVerdictEl.textContent = verdict.text;
+      scoreVerdictEl.className = `verdict-pill ${verdict.toneClass}`;
     }
 
     if (scoreSummaryEl) {
-      scoreSummaryEl.textContent = `Checked ${res.jdKeywordCount} weighted keywords and phrases from the Job Description across your ${res.resumeWordCount}-word resume. Acronyms and full forms are matched equally.`;
+      scoreSummaryEl.textContent = `${res.isIndicative ? 'Indicative result: checked' : 'Checked'} ${res.jdKeywordCount} weighted keywords and phrases from the Job Description across your ${res.resumeWordCount}-word resume. Acronyms and full forms are matched equally.`;
     }
 
     if (tierStatsEl) {

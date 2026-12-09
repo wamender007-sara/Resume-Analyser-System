@@ -227,6 +227,8 @@
 
         <!-- Results View -->
         <div class="matcher-results hidden" id="matcherResults">
+          <div class="matcher-indicative-banner hidden" id="matcherIndicativeBanner" role="status"></div>
+
           <div class="score-section matcher-score-section">
             <div class="score-ring-wrap">
               <svg class="score-ring" viewBox="0 0 120 120">
@@ -241,10 +243,15 @@
             <div class="score-meta">
               <div class="score-grade-row">
                 <span class="verdict-pill" id="matcherScoreVerdict">Match Score</span>
+                <span class="matcher-indicative-pill hidden" id="matcherIndicativePill">Indicative Score</span>
               </div>
               <p class="score-summary" id="matcherScoreSummary"></p>
               <div class="matcher-tier-stats" id="matcherTierStats"></div>
             </div>
+          </div>
+
+          <div class="matcher-formula-note">
+            <strong>How this score is calculated:</strong> Each extracted keyword is weighted by priority—<strong>Must-have (weight 3)</strong>, <strong>Preferred (weight 2)</strong>, and <strong>Nice-to-have (weight 1)</strong>. Your 0&ndash;100 score equals the sum of matched weights divided by total weight of all extracted keywords, treating acronyms and full forms identically.
           </div>
 
           <div class="matcher-readonly-note">
