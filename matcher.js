@@ -33,6 +33,12 @@ export const ACRONYM_EQUIVALENCE_GROUPS = [
   { label: 'DL (Deep Learning)', forms: ['dl', 'deep learning'] },
   { label: 'NLP (Natural Language Processing)', forms: ['nlp', 'natural language processing'] },
   { label: 'LLM (Large Language Model)', forms: ['llm', 'llms', 'large language model', 'large language models'] },
+  { label: 'RAG (Retrieval-Augmented Generation)', forms: ['rag', 'retrieval-augmented generation', 'retrieval augmented generation'] },
+  { label: 'PostgreSQL', forms: ['postgresql', 'postgres'] },
+  { label: 'React', forms: ['react', 'react.js', 'reactjs'] },
+  { label: 'Node.js', forms: ['node.js', 'nodejs'] },
+  { label: 'Python', forms: ['python', 'py'] },
+  { label: 'C++', forms: ['c++', 'cpp'] },
   { label: 'API (Application Programming Interface)', forms: ['api', 'apis', 'application programming interface'] },
   { label: 'REST (Representational State Transfer)', forms: ['rest', 'rest api', 'rest apis', 'restful', 'restful api', 'representational state transfer'] },
   { label: 'CI/CD (Continuous Integration / Deployment)', forms: ['ci/cd', 'cicd', 'continuous integration', 'continuous deployment', 'continuous delivery'] },
@@ -65,16 +71,101 @@ export const ACRONYM_EQUIVALENCE_GROUPS = [
   { label: 'BI (Business Intelligence)', forms: ['bi', 'business intelligence'] }
 ];
 
-// Additional non-software skills (for marketing, analytics, UI/UX & general campus JDs)
-const EXTRA_JD_TERMS = [
+// Expanded curated tools, libraries, frameworks, cloud services, and certifications
+const CURATED_TECH_AND_DOMAIN_SKILLS = [
+  // Analytics, Marketing, Design & Core Engineering tools
   'seo', 'search engine optimization', 'sem', 'search engine marketing',
   'google analytics', 'google ads', 'content marketing', 'keyword research',
   'excel', 'microsoft excel', 'power bi', 'tableau', 'figma', 'wordpress',
-  'shopify', 'canva', 'autocad', 'copywriting', 'a/b testing', 'testing',
-  'debugging', 'linux', 'networking', 'microservices', 'unit testing'
+  'shopify', 'canva', 'autocad', 'copywriting', 'a/b testing', 'unit testing',
+  'integration testing', 'debugging', 'linux', 'networking', 'microservices',
+  // AI / ML / Data Stack
+  'hugging face', 'huggingface', 'langchain', 'llamaindex', 'rag',
+  'retrieval-augmented generation', 'vector database', 'vector databases',
+  'faiss', 'pinecone', 'chromadb', 'weaviate', 'milvus',
+  'mlflow', 'kubeflow', 'mlops', 'weights & biases', 'wandb',
+  'transformers', 'spacy', 'nltk', 'xgboost', 'lightgbm', 'catboost',
+  'matplotlib', 'seaborn', 'plotly', 'streamlit', 'gradio',
+  'openai api', 'gemini api', 'vertex ai', 'bedrock', 'sagemaker',
+  'spark', 'pyspark', 'airflow', 'kafka', 'hadoop', 'dbt', 'snowflake', 'bigquery',
+  // Web / Backend / Cloud / QA tools
+  'fastapi', 'flask', 'django', 'spring boot', 'nestjs', 'next.js', 'nuxt',
+  'graphql', 'grpc', 'pytest', 'playwright', 'selenium', 'junit', 'postman',
+  'swagger', 'openapi', 'prometheus', 'grafana', 'helm', 'terraform', 'ansible',
+  'oauth', 'jwt', 'rbac', 'websockets', 'celery', 'rabbitmq'
+];
+
+// Recognized certifications and exam credentials
+const KNOWN_CERTIFICATIONS = [
+  'aws certified', 'aws solutions architect', 'aws cloud practitioner',
+  'azure fundamentals', 'az-900', 'ai-900', 'dp-900', 'azure developer',
+  'google cloud certified', 'associate cloud engineer',
+  'tensorflow developer certificate', 'cka', 'ckad', 'ccna',
+  'comptia security+', 'comptia network+', 'comptia a+',
+  'certified scrum master', 'csm', 'pmp', 'oracle certified',
+  'google analytics certification', 'nptel'
+];
+
+// Meaningful multi-word role titles and domain specialty phrases
+const SPECIALTY_AND_ROLE_PHRASES = [
+  'machine learning', 'deep learning', 'computer vision', 'natural language processing',
+  'generative ai', 'large language model', 'large language models',
+  'data science', 'data engineering', 'data analytics', 'business intelligence',
+  'predictive modeling', 'statistical modeling', 'feature engineering',
+  'model deployment', 'fine-tuning', 'prompt engineering', 'neural networks',
+  'time series', 'recommendation systems', 'reinforcement learning', 'transfer learning',
+  'full stack', 'backend development', 'frontend development', 'web development',
+  'cloud computing', 'system design', 'software architecture', 'cyber security',
+  'embedded systems', 'quality assurance', 'search engine optimization',
+  'search engine marketing', 'data structures and algorithms', 'data structures & algorithms',
+  ...ROLE_PROFILES.map(p => p.title.toLowerCase()),
+  ...ROLE_PROFILES.flatMap(p => (p.aliases || []).filter(a => a.includes(' ')).map(a => a.toLowerCase()))
 ];
 
 const FLATTENED_TAXONOMY = Object.values(TECH_TAXONOMY).flat();
+const ROLE_SKILLS_ALL = ROLE_PROFILES.flatMap(p => p.skills || []).map(s => s.toLowerCase());
+const VERIFIED_SKILL_LOOKUP = new Set([
+  ...FLATTENED_TAXONOMY.map(s => s.toLowerCase()),
+  ...ROLE_SKILLS_ALL,
+  ...CURATED_TECH_AND_DOMAIN_SKILLS,
+  ...KNOWN_CERTIFICATIONS,
+  ...SPECIALTY_AND_ROLE_PHRASES
+]);
+
+// Ordinary prose words, generic verbs/nouns, and standalone non-skill titles that must NEVER appear as keywords
+export const STOP_AND_GENERIC_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'for', 'with', 'that', 'this', 'these', 'those',
+  'from', 'have', 'has', 'had', 'will', 'would', 'should', 'could', 'can', 'may',
+  'your', 'our', 'their', 'about', 'must', 'into', 'onto', 'over', 'under',
+  'include', 'includes', 'including', 'included', 'focus', 'focuses', 'focused', 'focusing',
+  'application', 'applications', 'app', 'apps', 'scaling', 'scale', 'scaled', 'scalable',
+  'engineer', 'engineers', 'engineering', 'developer', 'developers', 'developing', 'develop', 'developed',
+  'team', 'teams', 'teamwork', 'role', 'roles', 'work', 'works', 'working', 'worked',
+  'strong', 'ability', 'abilities', 'responsibilities', 'responsibility', 'responsible',
+  'build', 'builds', 'building', 'built', 'design', 'designs', 'designing', 'designed',
+  'create', 'creates', 'creating', 'created', 'manage', 'manages', 'managing', 'managed',
+  'support', 'supports', 'supporting', 'maintain', 'maintains', 'maintaining',
+  'collaborate', 'collaborating', 'collaboration', 'knowledge', 'understand', 'understanding',
+  'proficiency', 'proficient', 'familiarity', 'familiar', 'experience', 'experienced', 'experiences',
+  'requirement', 'requirements', 'required', 'qualification', 'qualifications', 'qualified',
+  'preferred', 'prefer', 'nice', 'good', 'great', 'best', 'better', 'plus', 'bonus', 'optional',
+  'mandatory', 'essential', 'core', 'key', 'basic', 'advanced', 'modern', 'real', 'world',
+  'use', 'uses', 'using', 'used', 'across', 'within', 'through', 'various', 'multiple',
+  'related', 'relevant', 'field', 'fields', 'domain', 'domains', 'hands', 'hands-on',
+  'based', 'driven', 'oriented', 'end', 'high', 'large', 'small', 'complex', 'simple', 'new',
+  'solution', 'solutions', 'project', 'projects', 'system', 'systems', 'service', 'services',
+  'tool', 'tools', 'technology', 'technologies', 'tech', 'framework', 'frameworks', 'library', 'libraries',
+  'skill', 'skills', 'task', 'tasks', 'code', 'coding', 'software', 'product', 'products',
+  'company', 'business', 'client', 'clients', 'user', 'users', 'customer', 'customers',
+  'model', 'models', 'modeling', 'data', 'write', 'writing', 'written', 'help', 'helps',
+  'ensure', 'ensuring', 'improve', 'improving', 'improvement', 'performance', 'quality',
+  'process', 'processes', 'production', 'deploy', 'deploying', 'deployment', 'integrate', 'integrating',
+  'candidate', 'candidates', 'applicant', 'applicants', 'fresher', 'freshers', 'graduate', 'graduates',
+  'intern', 'interns', 'internship', 'internships', 'degree', 'bachelor', 'master', 'btech', 'be', 'mca', 'bca',
+  'opportunity', 'opportunities', 'position', 'job', 'jobs', 'career', 'looking', 'seeking',
+  'ideal', 'equivalent', 'etc', 'other', 'well', 'such', 'like', 'also', 'both', 'each', 'every',
+  'year', 'years', 'month', 'months', 'india', 'remote', 'hybrid', 'onsite', 'full-time', 'part-time'
+]);
 
 const PRIORITY_META = {
   must_have: { label: 'Must-have', weight: 3 },
@@ -119,29 +210,47 @@ export function countTermOccurrences(textLower, term) {
  * Parse inline parenthetical acronym definitions inside JD text, e.g.:
  * "Search Engine Optimization (SEO)" or "SEO (Search Engine Optimization)"
  */
+function cleanAcronymPhrase(raw) {
+  const words = raw.trim().replace(/\s+/g, ' ').split(' ').filter(Boolean);
+  while (words.length > 1 && STOP_AND_GENERIC_WORDS.has(words[0].toLowerCase())) {
+    words.shift();
+  }
+  return words.join(' ');
+}
+
+function isValidDynamicPair(acro, full) {
+  const fullClean = cleanAcronymPhrase(full);
+  const fullWords = fullClean.split(/\s+/).filter(Boolean);
+  if (fullWords.length < 2 || fullWords.length > 5 || acro.length < 2) return null;
+  // Require every content word not to be pure trailing filler
+  const nonStop = fullWords.filter(w => !STOP_AND_GENERIC_WORDS.has(w.toLowerCase()));
+  if (nonStop.length < 2) return null;
+  // Require initial alignment between acronym characters and phrase words (prevents spurious matches)
+  const acroLetters = acro.replace(/[^A-Za-z]/g, '').toUpperCase();
+  const initials = fullWords.map(w => w[0].toUpperCase()).join('');
+  const nonStopInitials = nonStop.map(w => w[0].toUpperCase()).join('');
+  if (acroLetters.length >= 2 && !(initials.includes(acroLetters[0]) && nonStopInitials.includes(acroLetters[acroLetters.length - 1]))) {
+    return null;
+  }
+  return { acro: acro.toLowerCase(), full: fullClean.toLowerCase(), display: `${acro} (${fullClean})` };
+}
+
 function extractDynamicAcronymPairs(jdText) {
   const pairs = [];
   if (!jdText) return pairs;
 
-  const fullThenAcro = /\b([A-Za-z][A-Za-z0-9&\-\/\s]{4,48})\s*\(\s*([A-Z][A-Z0-9\/\-]{1,10})\s*\)/g;
+  // Match within a single line/phrase (space only, never crossing newlines or bullet symbols)
+  const fullThenAcro = /\b([A-Za-z][A-Za-z0-9&\/\- ]{3,45})[ \t]*\(\s*([A-Z][A-Z0-9\/\-]{1,10})\s*\)/g;
   let m;
   while ((m = fullThenAcro.exec(jdText)) !== null) {
-    const full = m[1].trim().replace(/\s+/g, ' ');
-    const acro = m[2].trim();
-    const words = full.split(/\s+/).filter(Boolean);
-    if (words.length >= 2 && words.length <= 6 && acro.length >= 2) {
-      pairs.push({ acro: acro.toLowerCase(), full: full.toLowerCase(), display: `${acro} (${full})` });
-    }
+    const valid = isValidDynamicPair(m[2].trim(), m[1]);
+    if (valid) pairs.push(valid);
   }
 
-  const acroThenFull = /\b([A-Z][A-Z0-9\/\-]{1,10})\s*\(\s*([A-Za-z][A-Za-z0-9&\-\/\s]{4,48})\s*\)/g;
+  const acroThenFull = /\b([A-Z][A-Z0-9\/\-]{1,10})[ \t]*\(\s*([A-Za-z][A-Za-z0-9&\/\- ]{3,45})\s*\)/g;
   while ((m = acroThenFull.exec(jdText)) !== null) {
-    const acro = m[1].trim();
-    const full = m[2].trim().replace(/\s+/g, ' ');
-    const words = full.split(/\s+/).filter(Boolean);
-    if (words.length >= 2 && words.length <= 6 && acro.length >= 2) {
-      pairs.push({ acro: acro.toLowerCase(), full: full.toLowerCase(), display: `${acro} (${full})` });
-    }
+    const valid = isValidDynamicPair(m[1].trim(), m[2]);
+    if (valid) pairs.push(valid);
   }
   return pairs;
 }
@@ -185,16 +294,6 @@ function getAllEquivalentForms(term, formToGroup) {
     grp.forms.forEach(f => forms.add(f));
   }
 
-  // Bidirectional check with SKILL_KEYWORD_ALIASES from analysis-engine.js
-  if (SKILL_KEYWORD_ALIASES[lower]) {
-    SKILL_KEYWORD_ALIASES[lower].forEach(a => forms.add(a.toLowerCase()));
-  }
-  for (const [canon, aliases] of Object.entries(SKILL_KEYWORD_ALIASES)) {
-    if (aliases.some(a => a.toLowerCase() === lower)) {
-      forms.add(canon.toLowerCase());
-    }
-  }
-
   return {
     canonicalKey: grp ? grp.key : lower,
     displayLabel: grp ? grp.label : term,
@@ -203,41 +302,77 @@ function getAllEquivalentForms(term, formToGroup) {
 }
 
 /**
- * Check whether resume satisfies any equivalent form (including acronyms & full forms).
+ * Check whether resume satisfies any equivalent form (exact skill, spelling variant, or acronym/full-form pair).
  */
 function checkKeywordInResume(term, resumeLower, resumeUniqueSkills, formToGroup) {
   const { forms, displayLabel, canonicalKey } = getAllEquivalentForms(term, formToGroup);
 
-  // 1. Check direct form & acronym/full-form list with safe word boundaries
   for (const form of forms) {
-    if (containsTermBoundary(resumeLower, form)) {
+    if (containsTermBoundary(resumeLower, form) || resumeUniqueSkills.includes(form)) {
       return { matched: true, matchedVia: form, displayLabel, canonicalKey, forms };
     }
-  }
-
-  // 2. Fall back to analysis-engine.js matchesSkillOrKeyword for broader taxonomy links
-  if (matchesSkillOrKeyword(term, resumeLower, resumeUniqueSkills)) {
-    return { matched: true, matchedVia: term.toLowerCase(), displayLabel, canonicalKey, forms };
   }
 
   return { matched: false, matchedVia: null, displayLabel, canonicalKey, forms };
 }
 
 /**
- * Determine priority tier (must_have | preferred | nice_to_have) for keywords from JD context.
+ * Strip leading JD filler prefixes from explicit list fragments and validate whether a term is a real skill/tool/cert/role phrase.
+ */
+function sanitizeExplicitSkillFragment(raw) {
+  let cleaned = raw
+    .toLowerCase()
+    .trim()
+    .replace(/^(?:experience\s+(?:with|in)|proficiency\s+(?:in|with)|strong\s+(?:knowledge|understanding|background|foundation)\s+(?:of|in)|knowledge\s+of|familiarity\s+with|hands-on\s+(?:experience\s+)?(?:in|with)|working\s+knowledge\s+of|ability\s+to|understanding\s+of|skills?\s+in)\s+/i, '')
+    .replace(/[.:;]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Strip trailing generic nouns like "ai applications" -> keep "ai" only if verified, drop generic fragments
+  cleaned = cleaned.replace(/\s+(?:applications?|solutions?|systems?|projects?|tools?|technologies|frameworks?|skills?|experience)$/i, '').trim();
+  return cleaned;
+}
+
+export function isMeaningfulKeyword(term, source, formToGroup) {
+  const t = (term || '').toLowerCase().trim();
+  if (!t || t.length < 2) return false;
+  if (STOP_AND_GENERIC_WORDS.has(t)) return false;
+
+  // Reject single ordinary generic verbs/gerunds/plural filler unless explicitly verified
+  if (VERIFIED_SKILL_LOOKUP.has(t)) return true;
+  if (formToGroup && formToGroup.has(t)) return true;
+  if (/\b(?:certified|certification|certificate|az-900|ai-900|dp-900)\b/i.test(t) && t.split(/\s+/).length <= 5) return true;
+
+  // Only allow uncatalogued explicit skill fragments if concise (<=3 words), free of stop words, and non-prose
+  if (source === 'explicit') {
+    const words = t.split(/\s+/).filter(Boolean);
+    if (words.length === 0 || words.length > 3) return false;
+    if (words.some(w => STOP_AND_GENERIC_WORDS.has(w))) return false;
+    if (words.length === 1 && /(?:ing|ed|ly|tion|tions|ment|ments)$/.test(t) && !VERIFIED_SKILL_LOOKUP.has(t)) {
+      return false;
+    }
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Determine priority tier (must_have | preferred | nice_to_have) for meaningful keywords only.
  */
 export function classifyJdKeywords(jdText, targetRole = '', formToGroup = null) {
   const map = formToGroup || buildAcronymEquivalence(jdText);
   const jdLower = (jdText || '').toLowerCase();
   const jdInfo = extractJdSkillsAndKeywords(jdText, targetRole);
-  const roleProfile = targetRole && targetRole !== 'auto'
-    ? findMatchingRoleProfile(targetRole)
-    : null;
+  const roleQuery = targetRole && targetRole !== 'auto'
+    ? targetRole
+    : (jdText.split(/\r?\n/)[0] || '');
+  const roleProfile = roleQuery ? findMatchingRoleProfile(roleQuery) : null;
   const coreRoleSkills = new Set((roleProfile?.skills || []).slice(0, 6).map(s => s.toLowerCase()));
 
   // Scan JD lines to tag each line's contextual priority
   const lines = jdText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  let activeTier = null; // null = not yet inside a named priority section
+  let activeTier = null;
   const taggedLines = lines.map(line => {
     const l = line.toLowerCase();
     const looksLikeHeading = l.length <= 80 && (
@@ -269,32 +404,38 @@ export function classifyJdKeywords(jdText, targetRole = '', formToGroup = null) 
     return { lower: l, tier: lineTier };
   });
 
-  // Assemble candidate raw terms from JD
+  // Assemble strictly filtered meaningful candidate terms (no generic prose cleanTokens)
   const candidatePool = [];
   const seenRaw = new Set();
   const pushCandidate = (raw, source) => {
-    const clean = raw.toLowerCase().trim().replace(/[.:;]+$/, '');
-    if (!clean || clean.length < 2 || seenRaw.has(clean)) return;
+    const clean = source === 'explicit' ? sanitizeExplicitSkillFragment(raw) : raw.toLowerCase().trim().replace(/[.:;]+$/, '');
+    if (!isMeaningfulKeyword(clean, source, map)) return;
+    if (seenRaw.has(clean)) return;
     seenRaw.add(clean);
     candidatePool.push({ raw: clean, source });
   };
 
   jdInfo.explicitSkills.forEach(s => pushCandidate(s, 'explicit'));
   jdInfo.scannedSkills.forEach(s => pushCandidate(s, 'taxonomy'));
-  EXTRA_JD_TERMS.forEach(t => {
-    if (containsTermBoundary(jdLower, t)) pushCandidate(t, 'extra_skill');
+
+  // Scan curated skills, certifications, and role/specialty phrases safely across JD
+  VERIFIED_SKILL_LOOKUP.forEach(term => {
+    if (containsTermBoundary(jdLower, term)) {
+      pushCandidate(term, 'verified_skill');
+    }
   });
+
   for (const [form] of map.entries()) {
-    if (containsTermBoundary(jdLower, form)) pushCandidate(form, 'acronym_group');
+    if (containsTermBoundary(jdLower, form)) {
+      pushCandidate(form, 'acronym_group');
+    }
   }
-  jdInfo.cleanTokens.slice(0, 12).forEach(tok => pushCandidate(tok, 'domain_token'));
 
   // Deduplicate canonical concepts (so e.g. SEO and Search Engine Optimization collapse to 1 item)
   const dedupedByCanon = new Map();
 
   for (const cand of candidatePool) {
     const eq = getAllEquivalentForms(cand.raw, map);
-    // Count how often any form appears in the JD and detect strongest priority line cue
     let jdFreq = 0;
     eq.forms.forEach(f => { jdFreq += countTermOccurrences(jdLower, f); });
 
@@ -311,7 +452,7 @@ export function classifyJdKeywords(jdText, targetRole = '', formToGroup = null) 
     if (!priority) {
       if (cand.source === 'explicit' || eq.forms.some(f => coreRoleSkills.has(f)) || jdFreq >= 2) {
         priority = 'must_have';
-      } else if (cand.source === 'taxonomy' || cand.source === 'extra_skill' || cand.source === 'acronym_group') {
+      } else if (cand.source === 'taxonomy' || cand.source === 'verified_skill' || cand.source === 'acronym_group') {
         priority = 'preferred';
       } else {
         priority = 'nice_to_have';
@@ -330,16 +471,20 @@ export function classifyJdKeywords(jdText, targetRole = '', formToGroup = null) 
       });
     } else {
       if (!existing.rawTerms.includes(cand.raw)) existing.rawTerms.push(cand.raw);
-      // Upgrade priority if a stronger cue was found for its sibling form
       if (PRIORITY_META[priority].weight > PRIORITY_META[existing.priority].weight) {
         existing.priority = priority;
       }
     }
   }
 
-  return Array.from(dedupedByCanon.values())
-    .sort((a, b) => PRIORITY_META[b.priority].weight - PRIORITY_META[a.priority].weight || b.jdFreq - a.jdFreq)
-    .slice(0, 28);
+  // Keep Nice-to-have bounded so secondary verified items don't dilute core requirements
+  const allItems = Array.from(dedupedByCanon.values())
+    .sort((a, b) => PRIORITY_META[b.priority].weight - PRIORITY_META[a.priority].weight || b.jdFreq - a.jdFreq);
+
+  const mustAndPref = allItems.filter(i => i.priority !== 'nice_to_have');
+  const niceOnly = allItems.filter(i => i.priority === 'nice_to_have').slice(0, 6);
+
+  return [...mustAndPref, ...niceOnly].slice(0, 26);
 }
 
 /**
@@ -372,7 +517,7 @@ function extractResumeSignals(resumeText) {
 export function suggestPlacementSection(keyword, resumeSections = {}) {
   const k = keyword.toLowerCase();
 
-  if (/\b(?:certif|course|badge|training)\b/i.test(k)) {
+  if (/\b(?:certif\w*|course\w*|badge\w*|training|az-900|ai-900|dp-900|cka|ccna|aws solutions architect|aws cloud practitioner)\b/i.test(k)) {
     return {
       section: 'Certifications / Courses',
       tip: 'List the completed certification title and issuing organization if you earned one.'
@@ -400,40 +545,135 @@ export function suggestPlacementSection(keyword, resumeSections = {}) {
 }
 
 /**
- * Detect unnatural keyword stuffing or verbatim JD pasting inside resume text.
+ * Detect section label for each line and count occurrences per section + line number.
  */
-export function checkNaturalKeywordUsage(resumeText, jdKeywords, formToGroup) {
-  const warnings = [];
-  const resumeLower = resumeText.toLowerCase();
-  const totalWords = resumeText.split(/\s+/).filter(Boolean).length;
+function locateKeywordMentions(resumeText, forms) {
+  const lines = resumeText.split(/\r?\n/);
+  let currentSection = 'Header / Top';
+  const sectionCounts = new Map();
+  let totalCount = 0;
 
-  // 1. Check excessive repetition of any individual keyword/concept
-  const repeatedTerms = [];
+  lines.forEach((rawLine, idx) => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) return;
+
+    if (trimmed.length <= 45) {
+      if (/^(?:summary|professional\s+summary|career\s+objective|objective|about\s+me)\b/i.test(trimmed)) currentSection = 'Summary';
+      else if (/^(?:technical\s+skills|skills|core\s+competencies|tech\s+stack|technologies)\b/i.test(trimmed)) currentSection = 'Technical Skills';
+      else if (/^(?:work\s+experience|experience|professional\s+experience|internships?|employment)\b/i.test(trimmed)) currentSection = 'Experience';
+      else if (/^(?:projects|key\s+projects|academic\s+projects|personal\s+projects)\b/i.test(trimmed)) currentSection = 'Projects';
+      else if (/^(?:education|academic\s+background|qualifications)\b/i.test(trimmed)) currentSection = 'Education';
+      else if (/^(?:certifications?|courses?|licenses?)\b/i.test(trimmed)) currentSection = 'Certifications';
+    }
+
+    const lowerLine = trimmed
+      .toLowerCase()
+      .replace(/https?:\/\/\S+|(?:github\.com|linkedin\.com)\/\S+/g, ' ');
+    const sortedForms = Array.from(new Set(forms))
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length)
+      .map(f => escapeRegExp(f).replace(/\s+/g, '\\s+'));
+    let lineHits = 0;
+    if (sortedForms.length > 0) {
+      const combinedRe = new RegExp(`(?:^|[^a-z0-9])(${sortedForms.join('|')})(?=$|[^a-z0-9])`, 'gi');
+      while (combinedRe.exec(lowerLine) !== null) {
+        lineHits++;
+        if (lineHits > 50) break;
+      }
+    }
+    if (lineHits > 0) {
+      totalCount += lineHits;
+      if (!sectionCounts.has(currentSection)) {
+        sectionCounts.set(currentSection, { count: 0, lines: [] });
+      }
+      const entry = sectionCounts.get(currentSection);
+      entry.count += lineHits;
+      entry.lines.push(idx + 1);
+    }
+  });
+
+  const whereList = Array.from(sectionCounts.entries()).map(([sec, info]) => {
+    const uniqueLines = Array.from(new Set(info.lines)).slice(0, 5);
+    const lineLabel = uniqueLines.length === 1 ? `line ${uniqueLines[0]}` : `lines ${uniqueLines.join(', ')}`;
+    return `${sec} (${lineLabel}: ${info.count}×)`;
+  });
+
+  return {
+    totalCount,
+    whereSummary: whereList.join('; ')
+  };
+}
+
+function buildCoreRoleTermSet(targetRole, jdText, formToGroup) {
+  const coreTerms = new Set();
+  const roleHint = targetRole && targetRole !== 'auto'
+    ? targetRole
+    : (jdText.split(/\r?\n/).slice(0, 3).join(' '));
+  const profile = roleHint ? findMatchingRoleProfile(roleHint) : null;
+
+  const seed = [...(profile?.skills || [])];
+  const rLower = (roleHint || '').toLowerCase();
+  if (/\b(?:ai|ml|machine learning|artificial intelligence|data scientist)\b/i.test(rLower)) {
+    seed.push('ai', 'artificial intelligence', 'ml', 'machine learning', 'dl', 'deep learning', 'nlp', 'llm', 'python');
+  }
+  if (/\b(?:seo|digital marketing)\b/i.test(rLower)) {
+    seed.push('seo', 'search engine optimization', 'sem', 'google analytics');
+  }
+
+  seed.forEach(s => {
+    const eq = getAllEquivalentForms(s, formToGroup);
+    coreTerms.add(eq.canonicalKey);
+    eq.forms.forEach(f => coreTerms.add(f));
+  });
+
+  return { coreTerms, roleTitle: profile?.title || (targetRole && targetRole !== 'auto' ? targetRole : 'target role') };
+}
+
+/**
+ * Detect unnatural keyword stuffing or verbatim JD pasting inside resume text,
+ * using higher thresholds for core terms of the selected role and reporting exact counts & sections.
+ */
+export function checkNaturalKeywordUsage(resumeText, jdKeywords, formToGroup, targetRole = 'auto', jdText = '') {
+  const warnings = [];
+  const totalWords = resumeText.split(/\s+/).filter(Boolean).length;
+  const { coreTerms, roleTitle } = buildCoreRoleTermSet(targetRole, jdText, formToGroup);
+
   for (const item of jdKeywords) {
-    const eq = getAllEquivalentForms(item.rawTerms[0], formToGroup);
-    let totalCount = 0;
-    eq.forms.forEach(f => {
-      totalCount += countTermOccurrences(resumeLower, f);
-    });
-    if (totalCount >= 6 || (totalWords >= 80 && (totalCount / totalWords) > 0.045 && totalCount >= 4)) {
-      repeatedTerms.push(`${item.keyword} (${totalCount}×)`);
+    const rawPrimary = item.rawTerms[0];
+    const grp = formToGroup.get(rawPrimary.toLowerCase().trim());
+    const directForms = Array.from(new Set([
+      ...item.rawTerms,
+      ...(grp ? grp.forms : [])
+    ]));
+    const isCoreRoleTerm = coreTerms.has(item.canonicalKey) || directForms.some(f => coreTerms.has(f));
+    const countThreshold = isCoreRoleTerm ? 10 : 6;
+    const densityThreshold = isCoreRoleTerm ? 0.08 : 0.065;
+    const densityMinCount = isCoreRoleTerm ? 8 : 5;
+
+    const { totalCount, whereSummary } = locateKeywordMentions(resumeText, directForms);
+    const densityExceeded = totalWords >= 40 && totalCount >= densityMinCount && (totalCount / totalWords) >= densityThreshold;
+
+    if (totalCount >= countThreshold || densityExceeded) {
+      warnings.push({
+        title: `Unnatural repetition of "${item.keyword}" (${totalCount} times)`,
+        detail: `Appears ${totalCount} times (${isCoreRoleTerm ? `core term for ${roleTitle}; warning threshold: ${countThreshold}+` : `warning threshold: ${countThreshold}+`}). Where to check: ${whereSummary}. Keep core mentions focused in Technical Skills and distinct project outcomes.`
+      });
     }
   }
-  if (repeatedTerms.length > 0) {
-    warnings.push({
-      title: 'Repeated keywords may trigger stuffing filters',
-      detail: `These terms appear unusually often in your resume: ${repeatedTerms.slice(0, 4).join(', ')}. Aim for 1–3 natural mentions across Skills and project bullets.`
-    });
-  }
 
-  // 2. Check dense comma-separated keyword walls with minimal bullet context
+  // Check dense comma-separated keyword walls with minimal bullet context
   const lines = resumeText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const commaDenseLines = lines.filter(line => (line.match(/,/g) || []).length >= 14);
+  const commaDenseLineIdx = [];
+  let sectionName = 'Body';
+  lines.forEach((line, idx) => {
+    if (/^(?:technical\s+skills|skills)\b/i.test(line)) sectionName = 'Skills';
+    if ((line.match(/,/g) || []).length >= 16) commaDenseLineIdx.push(`${sectionName} (line ${idx + 1})`);
+  });
   const bulletLines = lines.filter(line => /^[•\-*▪●]/.test(line) || /\b(?:built|developed|implemented|created|designed|led|optimized|deployed|improved)\b/i.test(line));
-  if (commaDenseLines.length > 0 && bulletLines.length < 3) {
+  if (commaDenseLineIdx.length > 0 && bulletLines.length < 3) {
     warnings.push({
       title: 'Long comma-separated skill list without project context',
-      detail: 'Packing many terms into a flat list with very few action bullets looks automated to reviewers. Back key tools with concise project outcomes.'
+      detail: `Check ${commaDenseLineIdx.join(', ')}. Packing many terms into a single list with fewer than 3 action bullets looks unnatural—back key tools inside project or internship outcomes.`
     });
   }
 
@@ -532,7 +772,7 @@ export function runJdMatchAnalysis(resumeText, jobDescription, targetRole = 'aut
   }
 
   const matchScore = Math.min(100, Math.max(0, Math.round((earnedWeight / Math.max(1, totalWeight)) * 100)));
-  const unnaturalWarnings = checkNaturalKeywordUsage(cleanResume, jdKeywords, formToGroup);
+  const unnaturalWarnings = checkNaturalKeywordUsage(cleanResume, jdKeywords, formToGroup, targetRole, cleanJd);
 
   // Additional check: raw copied JD phrasing pasted inside resume
   const jdLongChunks = cleanJd
