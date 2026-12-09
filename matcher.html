@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="canonical" href="https://www.resumereviewer.in/matcher.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ebf4fc" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Resume vs Job Description Matcher | ResumeReviewer</title>
+  <meta name="description" content="Compare your resume against any job description in your browser—get a 0–100 match score, must-have vs nice-to-have keywords, and honest placement tips." />
+  <meta property="og:title" content="Resume vs Job Description Matcher | ResumeReviewer" />
+  <meta property="og:description" content="Compare your resume against any job description in your browser—get a 0–100 match score, must-have vs nice-to-have keywords, and honest placement tips." />
+  <meta property="og:url" content="https://www.resumereviewer.in/matcher.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ResumeReviewer" />
+  <meta property="og:image" content="https://www.resumereviewer.in/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Resume vs Job Description Matcher | ResumeReviewer" />
+  <meta name="twitter:description" content="Compare your resume against any job description in your browser—get a 0–100 match score, must-have vs nice-to-have keywords, and honest placement tips." />
+  <meta name="twitter:image" content="https://www.resumereviewer.in/assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290314052095151" crossorigin="anonymous"></script>
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth.js for Word (.docx) documents -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <!-- JSZip CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo-icon" title="ResumeReviewer">
+        <img src="assets/logo.svg" alt="ResumeReviewer Resume vs Job Description Matcher logo" width="44" height="44" class="brand-logo-img" />
+      </div>
+      <div>
+        <div class="brand-name">ResumeReviewer<span class="portal-tag">JD Matcher</span></div>
+        <span class="brand-tag">In-Browser Resume vs Job Description Comparison</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="privacy-trust-chip"
+        title="Resume matching runs completely inside your browser with zero server uploads.">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>In-Browser &amp; Private</span>
+      </div>
+
+      <div class="portal-nav-switcher">
+        <a href="index.html" class="portal-nav-btn link-btn" title="Individual Resume Analysis & Optimization">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="nav-text-full">Candidate Reviewer</span>
+          <span class="nav-text-mobile">Reviewer</span>
+        </a>
+        <span class="portal-nav-btn active" title="Resume vs Job Description Keyword Matcher">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <span class="nav-text-full">JD Matcher</span>
+          <span class="nav-text-mobile">Matcher</span>
+        </span>
+        <a href="best-matching.html" class="portal-nav-btn link-btn" title="Best Matching Job Roles Based on Resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span class="nav-text-full">Best Match</span>
+          <span class="nav-text-mobile">Best Match</span>
+        </a>
+        <a href="opportunities.html" class="portal-nav-btn link-btn" title="Browse Campus Placement Opportunities">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <span class="nav-text-full">All Jobs</span>
+          <span class="nav-text-mobile">All Jobs</span>
+        </a>
+        <a href="staff.html" class="portal-nav-btn link-btn" title="Placement Staff Classroom Batch Evaluation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span class="nav-text-full">Placement Staff</span>
+          <span class="nav-text-mobile">Staff</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="matcher-main-container">
+
+    <section class="matcher-hero-card">
+      <div class="matcher-hero-badge">100% In-Browser &bull; No Signup &bull; Read-Only Audit</div>
+      <h1 class="matcher-hero-title">Resume vs Job Description Matcher</h1>
+      <p class="matcher-hero-desc">
+        Compare your resume side by side against any job posting before applying. See which required, preferred, and nice-to-have skills already match (including acronyms and full forms like <code>SEO</code> and <code>Search Engine Optimization</code>), where missing skills fit best, and whether any repeated terms look unnatural—without ever editing or inventing anything on your resume.
+      </p>
+    </section>
+
+    <div class="matcher-grid">
+
+      <!-- LEFT COLUMN: INPUT FORM -->
+      <section class="matcher-card matcher-input-card" aria-labelledby="matcherInputHeading">
+        <h2 class="matcher-card-title" id="matcherInputHeading">1. Upload Resume &amp; Paste Job Description</h2>
+
+        <form id="matcherForm" novalidate>
+          <!-- Dropzone -->
+          <div class="dropzone" id="matcherDropzone">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="dropzone-title">Upload Resume (PDF, DOCX, DOC, or TXT)</p>
+            <p class="dropzone-sub">Parsed locally in your browser &bull; never sent to a server</p>
+            <label for="matcherFileInput" class="btn-upload">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Choose Resume File
+            </label>
+            <input type="file" id="matcherFileInput" accept=".pdf,.doc,.docx,.txt" hidden />
+          </div>
+
+          <div class="file-info hidden" id="matcherFileInfo">
+            <span id="matcherFileName"></span>
+            <button type="button" class="btn-remove-file" id="matcherRemoveFileBtn" title="Clear selected file">
+              &times; Clear File
+            </button>
+          </div>
+
+          <!-- Paste Resume Text -->
+          <div class="matcher-field-group">
+            <div class="text-label-row">
+              <label for="matcherResumeText" class="label">Or Paste Resume Text</label>
+              <button type="button" class="btn-text-clear" id="matcherClearResumeBtn">Clear</button>
+            </div>
+            <textarea id="matcherResumeText" class="input resume-textarea" rows="6"
+              placeholder="Paste your full resume content here (or upload a file above)..."></textarea>
+          </div>
+
+          <!-- Target Role Selector -->
+          <div class="matcher-field-group">
+            <label for="matcherRoleSelect" class="label">Target Job Role</label>
+            <select id="matcherRoleSelect" class="input select-input">
+              <option value="auto" selected>Auto-Detect from Job Description</option>
+            </select>
+          </div>
+
+          <div class="matcher-field-group hidden" id="matcherCustomRoleWrap">
+            <label for="matcherCustomRoleInput" class="label">Custom Target Role Title</label>
+            <input type="text" id="matcherCustomRoleInput" class="input"
+              placeholder="e.g. Junior Python Developer, SEO Analyst, QA Engineer..." />
+          </div>
+
+          <!-- Paste Job Description -->
+          <div class="matcher-field-group">
+            <label for="matcherJdText" class="label">Paste Job Description</label>
+            <textarea id="matcherJdText" class="input jd-textarea" rows="6"
+              placeholder="Paste the complete job posting (Required Skills, Responsibilities, Preferred / Nice-to-have)..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-analyse" id="analyzeMatchBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            Analyze Match
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: RESULTS PANEL -->
+      <section class="matcher-card matcher-results-card" aria-labelledby="matcherResultsHeading">
+        <h2 class="matcher-card-title" id="matcherResultsHeading">2. Match Diagnostic Results</h2>
+
+        <!-- Empty State -->
+        <div class="matcher-state-box" id="matcherEmptyState">
+          <div class="empty-icon">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="39" stroke="rgba(99,102,241,0.2)" stroke-width="1" />
+              <rect x="22" y="18" width="36" height="44" rx="4" stroke="rgba(99,102,241,0.4)" stroke-width="1.5" />
+              <path d="M30 28h20M30 35h14M30 42h16" stroke="rgba(139,92,246,0.4)" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Ready to Compare</h3>
+          <p>Upload or paste your resume, choose a target role, paste the job description, and click <strong>Analyze Match</strong>.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="matcher-state-box hidden" id="matcherLoadingState" role="status" aria-live="polite">
+          <div class="matcher-spinner" aria-hidden="true"></div>
+          <h3>Working in Your Browser</h3>
+          <p id="matcherLoadingMsg">Extracting text and checking keywords...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="matcher-error-box hidden" id="matcherErrorState" role="alert">
+          <h3>Unable to Complete Match</h3>
+          <p id="matcherErrorMsg"></p>
+        </div>
+
+        <!-- Results View -->
+        <div class="matcher-results hidden" id="matcherResults">
+          <div class="score-section matcher-score-section">
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="matcherRingFill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314" />
+              </svg>
+              <div class="score-center">
+                <span class="score-num" id="matcherScoreNum">0</span>
+                <span class="score-label">/ 100</span>
+              </div>
+            </div>
+            <div class="score-meta">
+              <div class="score-grade-row">
+                <span class="verdict-pill" id="matcherScoreVerdict">Match Score</span>
+              </div>
+              <p class="score-summary" id="matcherScoreSummary"></p>
+              <div class="matcher-tier-stats" id="matcherTierStats"></div>
+            </div>
+          </div>
+
+          <div class="matcher-readonly-note">
+            Read-only diagnostic: ResumeReviewer highlights gaps so you can decide what applies to your real experience—it never auto-edits your resume or invents skills.
+          </div>
+
+          <!-- Unnatural Keyword Stuffing Warning -->
+          <div class="matcher-stuffing-box hidden" id="matcherStuffingBox" role="alert"></div>
+
+          <!-- Matched Keywords -->
+          <div class="matcher-section-block">
+            <h3 class="matcher-sub-title">Matched Keywords</h3>
+            <div class="matcher-kw-grid" id="matcherMatchedList"></div>
+          </div>
+
+          <!-- Missing Keywords -->
+          <div class="matcher-section-block">
+            <h3 class="matcher-sub-title">Missing Keywords &amp; Suggested Resume Sections</h3>
+            <div class="matcher-honesty-banner">
+              <strong>Honesty reminder:</strong> Only add a missing keyword if you genuinely have this skill and can discuss or demonstrate it in an interview.
+            </div>
+            <div class="matcher-kw-grid" id="matcherMissingList"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- EXPLANATION SECTION GROUNDED IN REAL CODE -->
+    <section class="matcher-guide-section" aria-labelledby="matcherHowHeading">
+      <h2 id="matcherHowHeading">How ResumeReviewer Matches Your Resume to a Job Description</h2>
+      <p>
+        When you upload a resume file, <code>extractTextFromFile</code> in <code>pdf-parser.js</code> reads PDFs using PDF.js with Y-coordinate line breaking (<code>Math.abs(currentY - lastY) &gt; 3</code>) and embedded hyperlink extraction, or reads Word files (<code>.docx</code> and legacy <code>.doc</code>) through its 4-tier extractor directly inside your browser. Next, <code>validateResumeDocument</code> in <code>analysis-engine.js</code> checks that the upload is an actual resume rather than a course certificate, marksheet, or lab manual.
+      </p>
+      <p>
+        In <code>matcher.js</code>, the Job Description is scanned using <code>extractJdSkillsAndKeywords</code> along with boundary-safe checks and inline parenthetical acronym parsing (such as matching <code>SEO</code> with <code>Search Engine Optimization</code>, <code>OOP</code> with <code>Object-Oriented Programming</code>, or <code>REST</code> with <code>Representational State Transfer</code>). Each extracted requirement is classified into <strong>Must-have</strong> (weight 3), <strong>Preferred</strong> (weight 2), or <strong>Nice-to-have</strong> (weight 1) using section headings and requirement phrasing in the posting—plus your chosen role&rsquo;s core profile—to compute a deterministic 0&ndash;100 match score. Missing terms include a suggested section (for example <em>Technical Skills</em>, <em>Projects</em>, or <em>Certifications</em>) with the reminder to add them only if genuinely earned, and repeated skills (6+ mentions), flat comma-heavy skill walls, or verbatim sentences copied from the job posting trigger an unnatural keyword-usage warning.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER NAVIGATION -->
+  <footer class="site-footer" style="max-width: 1400px; margin: 40px auto 20px; padding: 24px 20px; border-top: 1px solid var(--border, #e2e8f0); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.9rem; color: #64748b;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span>&copy; 2026 <strong>ResumeReviewer</strong> &bull; Free In-Browser ATS Optimization</span>
+    </div>
+    <nav style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;" aria-label="Site Navigation">
+      <a href="index.html" style="color: #475569; text-decoration: none; font-weight: 500;">Resume Checker</a>
+      <a href="about.html" style="color: #475569; text-decoration: none; font-weight: 500;">About</a>
+      <a href="blog.html" style="color: #475569; text-decoration: none; font-weight: 500;">Blog</a>
+      <a href="ats-keywords-guide.html" style="color: #475569; text-decoration: none; font-weight: 500;">ATS Keywords Guide</a>
+      <a href="faq.html" style="color: #475569; text-decoration: none; font-weight: 500;">FAQ</a>
+      <a href="contact.html" style="color: #475569; text-decoration: none; font-weight: 500;">Contact</a>
+      <a href="privacy.html" style="color: #475569; text-decoration: none; font-weight: 500;">Privacy Policy</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="matcher.js"></script>
+</body>
+
+</html>
