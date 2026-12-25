@@ -3,22 +3,23 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, follow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ebf4fc" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="description" content="Compare your analyzed resume against campus and fresher job roles ranked by verified skills, projects, and technical compatibility." />
+  <meta name="description" content="Compare your analyzed resume against curated campus and fresher job roles using skills detected in your resume." />
   <title>Best Matching Jobs Based on Your Resume — ResumeReviewer</title>
   <meta property="og:title" content="Best Matching Jobs Based on Your Resume — ResumeReviewer" />
-  <meta property="og:description" content="Compare your analyzed resume against campus and fresher job roles ranked by verified skills, projects, and technical compatibility." />
+  <meta property="og:description" content="Compare your analyzed resume against curated campus and fresher job roles using skills detected in your resume." />
   <meta property="og:url" content="https://www.resumereviewer.in/best-matching.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ResumeReviewer" />
   <meta property="og:image" content="https://www.resumereviewer.in/assets/logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Best Matching Jobs Based on Your Resume — ResumeReviewer" />
-  <meta name="twitter:description" content="Compare your analyzed resume against campus and fresher job roles ranked by verified skills, projects, and technical compatibility." />
+  <meta name="twitter:description" content="Compare your analyzed resume against curated campus and fresher job roles using skills detected in your resume." />
   <meta name="twitter:image" content="https://www.resumereviewer.in/assets/logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="alternate icon" type="image/png" href="assets/logo.png" />
@@ -109,11 +110,14 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
-          <span>AI-MATCHED JOBS RADAR</span>
+          <span>Curated job roles</span>
         </div>
         <h2 class="opp-hero-title">Best Matching Job Roles for Your Resume</h2>
         <p class="opp-hero-desc">
-          Below are the highest-compatibility opportunities ranked strictly by how closely your verified technical skills, project portfolio, and qualifications match employer job requirements.
+          Browse curated campus and fresher roles. Once you analyse a resume in the Candidate Reviewer, roles are ordered by skill overlap between your detected skills and the listed requirements.
+        </p>
+        <p style="font-size: 0.84rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.85rem; margin: 0 0 0.9rem 0;">
+          Curated list, last reviewed: December 2026. Salaries are indicative; check the official portal.
         </p>
 
         <!-- Candidate Resume Match Details Container -->
@@ -172,8 +176,8 @@
       <span class="listings-stat-label">
         Showing <strong id="visibleJobsCount" class="filter-highlight">0</strong> jobs &bull; <span id="bestMatchFilterLabel">All Top Matches for Your Resume</span>
       </span>
-      <span class="active-query-tag" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0; font-weight:600;">
-        Ranked by Resume Compatibility
+      <span class="active-query-tag" id="bestMatchHeaderTag" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0; font-weight:600;">
+        Curated Role Directory
       </span>
     </div>
 

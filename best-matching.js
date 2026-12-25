@@ -1,7 +1,7 @@
 /**
  * best-matching.js
  * Dedicated Best Matching Jobs Hub
- * Ranks and renders the highest-compatibility jobs based on the candidate's verified resume profile.
+ * Ranks and renders curated roles when a candidate's resume has been analysed in-browser.
  */
 
 import { COMPANY_LOGOS, OPPORTUNITIES_DATA, escHtml } from './opportunities.js';
@@ -9,7 +9,29 @@ import { COMPANY_LOGOS, OPPORTUNITIES_DATA, escHtml } from './opportunities.js';
 let candidateProfile = null;
 let currentFilter = 'all';
 let currentSearch = '';
-let currentSort = 'match'; // Default: Highest match % first!
+let currentSort = 'match';
+
+function formatEligibilityLabel(raw) {
+  if (!raw || typeof raw !== 'string') return 'Freshers & Graduates';
+  let cleaned = raw
+    .replace(/\b202[0-6](?:\s*[&\/–-]\s*202[0-6])?\s*(?:Batch\s*)?/gi, '')
+    .replace(/^\s*Batch\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // If text was "Graduates (Any Degree ...)", extract inside parens cleanly
+  const gradParens = cleaned.match(/^Graduates\s*\(([^)]+)\)$/i);
+  if (gradParens) {
+    cleaned = gradParens[1].trim();
+  } else if (/^\(([^)]+)\)$/.test(cleaned)) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+
+  if (!cleaned || /^graduates$/i.test(cleaned)) {
+    return 'Freshers & Graduates';
+  }
+  return cleaned;
+}
 
 // ─── Initialization ───
 document.addEventListener('DOMContentLoaded', () => {
@@ -88,7 +110,7 @@ function renderHeroBar() {
             <span class="match-role-tag">Target: <strong>${escHtml(targetRole)}</strong></span>
           </div>
           <div class="match-sub-text">
-            Based on <strong>${flatSkills.length} verified technical skills</strong> and project portfolio in your resume. Below roles are ranked with full job descriptions and compatibility breakdown.
+            Based on <strong>${flatSkills.length} detected technical skills</strong> in your resume. Roles below are ranked by skill overlap and overall ATS score.
           </div>
           <div class="match-skills-row">
             ${skillsSnippet}
@@ -110,12 +132,12 @@ function renderHeroBar() {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>
         <div class="empty-info">
-          <div class="empty-title">Viewing Standard Role Compatibility</div>
-          <div class="empty-desc">Upload your resume in the Candidate Reviewer to automatically compute your exact skill match percentage, identify bridgeable gaps, and prepare for company-specific interview rounds.</div>
+          <div class="empty-title">No Resume Analysed Yet</div>
+          <div class="empty-desc">Upload your resume in the Candidate Reviewer to see how well you match.</div>
         </div>
         <a href="index.html" class="btn-match-cta">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>Evaluate Resume Now</span>
+          <span>Open Candidate Reviewer</span>
         </a>
       </div>
     `;
@@ -129,10 +151,10 @@ function calculateJobMatch(job) {
   if (!hasResume) {
     return {
       hasResumeMatch: false,
-      matchPercentage: 75,
-      matchedSkills: job.requiredSkills.slice(0, 3),
-      missingSkills: job.requiredSkills.slice(3),
-      rationale: `General high-demand tech stack requiring ${job.requiredSkills.slice(0, 3).join(', ')}.`
+      matchPercentage: null,
+      matchedSkills: [],
+      missingSkills: job.requiredSkills || [],
+      rationale: 'Upload your resume in the Candidate Reviewer to see how well you match.'
     };
   }
 
@@ -160,11 +182,11 @@ function calculateJobMatch(job) {
   // Generate personalized rationale explaining why this job matches their resume
   let rationale = '';
   if (matched.length >= 3) {
-    rationale = `Strong direct fit: Your verified proficiencies in <strong>${escHtml(matched.slice(0, 3).join(', '))}</strong> directly fulfill this role's core engineering stack.`;
+    rationale = `Strong skill overlap: <strong>${escHtml(matched.slice(0, 3).join(', '))}</strong> from your resume appear in this role's requirements.`;
   } else if (matched.length >= 1) {
-    rationale = `Solid foundation: You meet core requirements in <strong>${escHtml(matched.join(', '))}</strong>. Adding <strong>${escHtml(missing.slice(0, 2).join(', '))}</strong> will position you as a top candidate.`;
+    rationale = `Partial skill overlap: Your resume includes <strong>${escHtml(matched.join(', '))}</strong>. Listed gaps include <strong>${escHtml(missing.slice(0, 2).join(', '))}</strong>.`;
   } else {
-    rationale = `High-potential growth role: Focuses on foundational problem solving and <strong>${escHtml(jobSkills.slice(0, 2).join(', '))}</strong>.`;
+    rationale = `Low direct skill overlap: Role emphasizes <strong>${escHtml(jobSkills.slice(0, 3).join(', '))}</strong>.`;
   }
 
   return {
@@ -213,8 +235,14 @@ function renderBestMatchingJobs() {
     return { ...job, ...matchData };
   });
 
-  // Sort: By default, highest match % first!
-  if (currentSort === 'match') {
+  const hasResume = Boolean(candidateProfile && candidateProfile.flatSkills && candidateProfile.flatSkills.length > 0);
+  const headerTagEl = document.getElementById('bestMatchHeaderTag');
+  if (headerTagEl) {
+    headerTagEl.textContent = hasResume ? 'Ranked by Resume Skill Match' : 'Curated Role Directory';
+  }
+
+  // Sort: Highest match % only when a resume was actually analysed
+  if (currentSort === 'match' && hasResume) {
     filtered.sort((a, b) => (b.matchPercentage || 0) - (a.matchPercentage || 0));
   } else if (currentSort === 'stipend') {
     filtered.sort((a, b) => (b.salaryNumeric || 0) - (a.salaryNumeric || 0));
@@ -225,11 +253,11 @@ function renderBestMatchingJobs() {
   // Update counter & label
   if (countEl) countEl.textContent = filtered.length;
   if (filterLabel) {
-    if (currentFilter === 'internship') filterLabel.textContent = 'Best Matching Internships';
-    else if (currentFilter === 'fresher') filterLabel.textContent = 'Best Matching Fresher Roles';
-    else if (currentFilter === 'product') filterLabel.textContent = 'Best Matching Product Firms';
+    if (currentFilter === 'internship') filterLabel.textContent = hasResume ? 'Best Matching Internships' : 'Curated Internships';
+    else if (currentFilter === 'fresher') filterLabel.textContent = hasResume ? 'Best Matching Fresher Roles' : 'Curated Fresher Roles';
+    else if (currentFilter === 'product') filterLabel.textContent = hasResume ? 'Best Matching Product Firms' : 'Curated Product Firms';
     else if (currentFilter === 'high-package') filterLabel.textContent = 'High Package Roles (₹7+ LPA)';
-    else filterLabel.textContent = 'All Top Matches for Your Resume';
+    else filterLabel.textContent = hasResume ? 'All Top Matches for Your Resume' : 'All Curated Roles';
   }
 
   if (filtered.length === 0) {
@@ -250,14 +278,16 @@ function renderBestMatchingJobs() {
            onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=${job.domain || 'google.com'}&sz=128';" />
     `;
 
-    const matchBadgeColor = job.matchPercentage >= 85 ? '#10b981' : (job.matchPercentage >= 70 ? '#0284c7' : '#f59e0b');
-
     // Rank Pill configuration
     let rankLabel = '';
     let rankClass = 'top-general';
     let rankIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
-    if (idx === 0) {
+    if (!job.hasResumeMatch) {
+      rankLabel = job.roleCategory ? job.roleCategory.toUpperCase() : 'CURATED ROLE';
+      rankClass = 'top-general';
+      rankIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+    } else if (idx === 0) {
       rankLabel = '#1 TOP MATCH';
       rankClass = 'top-1';
     } else if (idx === 1) {
@@ -267,23 +297,44 @@ function renderBestMatchingJobs() {
       rankLabel = '#3 TOP MATCH';
       rankClass = 'top-3';
     } else {
-      rankLabel = 'HIGH ALIGNMENT';
+      rankLabel = 'MATCHED ROLE';
       rankClass = 'top-general';
       rankIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
     }
 
-    const cleanBatch = job.batchEligibility ? job.batchEligibility.split('(')[0].trim() : '2025–2026 Batch';
+    const cleanEligibility = formatEligibilityLabel(job.batchEligibility);
 
-    const skillsSectionHtml = `
+    const skillsSectionHtml = job.hasResumeMatch
+      ? `
       <div class="skills-label-line">
-        <span>Verified Skills Match:</span>
-        <span class="skills-ratio">${job.matchedSkills ? job.matchedSkills.length : 0} of ${job.requiredSkills.length} Verified</span>
+        <span>Skill Overlap:</span>
+        <span class="skills-ratio">${job.matchedSkills.length} of ${job.requiredSkills.length} Listed</span>
       </div>
       <div class="job-skills-chips">
         ${(job.matchedSkills || []).map(s => `<span class="job-skill-chip match">✓ ${escHtml(s)}</span>`).join('')}
         ${(job.missingSkills || []).map(s => `<span class="job-skill-chip neutral">+ ${escHtml(s)}</span>`).join('')}
       </div>
+    `
+      : `
+      <div class="skills-label-line">
+        <span>Listed Technical Skills:</span>
+        <span class="skills-ratio">Resume not analysed yet</span>
+      </div>
+      <div class="job-skills-chips">
+        ${(job.requiredSkills || []).map(s => `<span class="job-skill-chip neutral">${escHtml(s)}</span>`).join('')}
+      </div>
     `;
+
+    const matchBadgeHtml = job.hasResumeMatch && job.matchPercentage !== null
+      ? (() => {
+          const matchBadgeColor = job.matchPercentage >= 85 ? '#10b981' : (job.matchPercentage >= 70 ? '#0284c7' : '#f59e0b');
+          return `
+          <div class="job-match-badge" style="background:${matchBadgeColor}15; color:${matchBadgeColor}; border:1px solid ${matchBadgeColor}44;" title="${job.matchPercentage}% skill overlap based on your evaluated resume">
+            <span class="match-num">${job.matchPercentage}%</span>
+            <span class="match-text">Match</span>
+          </div>`;
+        })()
+      : '';
 
     const typeBadgeClass = job.type === 'internship' ? 'type-internship' : 'type-fresher';
 
@@ -295,9 +346,9 @@ function renderBestMatchingJobs() {
             ${rankIcon}
             <span>${rankLabel}</span>
           </span>
-          <span class="batch-eligibility-pill" title="${escHtml(job.batchEligibility || '2025 & 2026 Batch')}">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>${escHtml(cleanBatch)}</span>
+          <span class="batch-eligibility-pill" title="${escHtml(cleanEligibility)}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>${escHtml(cleanEligibility)}</span>
           </span>
         </div>
 
@@ -309,15 +360,12 @@ function renderBestMatchingJobs() {
             </div>
             <div class="company-info-wrap">
               <div class="job-company">
-                ${escHtml(job.company)} <span class="verified-icon" title="Verified Campus Recruiter">✓</span>
+                ${escHtml(job.company)}
               </div>
               <h4 class="job-title">${escHtml(job.title)}</h4>
             </div>
           </div>
-          <div class="job-match-badge" style="background:${matchBadgeColor}15; color:${matchBadgeColor}; border:1px solid ${matchBadgeColor}44;" title="${job.matchPercentage}% skills match based on your evaluated resume">
-            <span class="match-num">${job.matchPercentage}%</span>
-            <span class="match-text">Match</span>
-          </div>
+          ${matchBadgeHtml}
         </div>
 
         <!-- Metadata Row -->
@@ -534,7 +582,7 @@ function openRoleIntelligenceModal(jobId) {
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             Eligibility &amp; Target Degrees
           </h4>
-          <p class="intel-text">${escHtml(job.batchEligibility || '2025 & 2026 Graduates')}</p>
+          <p class="intel-text">${escHtml(formatEligibilityLabel(job.batchEligibility))}</p>
         </div>
       </div>
 
